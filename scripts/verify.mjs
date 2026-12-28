@@ -358,12 +358,12 @@ async function runPlaywrightAudit() {
     await page.click('[data-pr-filter="ALL"]');
     const resetCount = await countVisibleRows();
 
-    if (allCount === 14 && mergedCount === 4 && openCount === 10 && resetCount === 14) {
-      recordPass('Upstream PR filter buttons filter rows accurately (14 / 4 / 10 / 14)');
+    if (allCount === 38 && mergedCount === 6 && openCount === 32 && resetCount === 38) {
+      recordPass('Upstream PR filter buttons filter rows accurately (38 / 6 / 32 / 38)');
     } else {
       recordFail(
         'PR filter check',
-        `expected 14/4/10/14, got ${allCount}/${mergedCount}/${openCount}/${resetCount}`,
+        `expected 38/6/32/38, got ${allCount}/${mergedCount}/${openCount}/${resetCount}`,
       );
     }
 

@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SystemCard from '../../components/SystemCard.astro';
-import { IDENTITY, SYSTEMS } from '../../data/receipts';
+import { IDENTITY, PUBLISHED_PACKAGES, SYSTEMS } from '../../data/receipts';
+
+const personalPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Sifr-Dev');
+const argosPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Argos-Security');
 ---
 
 <BaseLayout
   title="Systems"
-  description="Engineered systems by Mohamed Abdullah Salahi: SIFR-ENGINE, Phantom, Argos Security, Axion, and Cairn."
+  description="Engineered systems and published developer packages by Mohamed Abdullah Salahi across CUDA inference, Zig/Vulkan graphics, backend security middleware, and 7 public registries."
 >
   <section class="band band-tight">
     <p class="eyebrow m-0 mb-3">01 / Systems Archive</p>
     <h1 class="display-h1">Engineered Systems</h1>
     <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
-      Production-grade inference engines, bare-metal graphics toolkits, security middleware, and cryptographic provenance systems built from first principles with verifiable receipts.
+      Production-grade inference engines, bare-metal graphics toolkits, multi-language security middleware, cryptographic provenance registries, and {PUBLISHED_PACKAGES.length} live packages published across 7 public registries.
     </p>
   </section>
 
@@ -25,12 +28,73 @@ import { IDENTITY, SYSTEMS } from '../../data/receipts';
         />
       ))}
     </div>
+  </section>
 
-    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--border)] bg-[var(--bg)] p-5">
+  <!-- 02 / PUBLISHED PACKAGES -->
+  <section id="packages" class="band">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow m-0 mb-2">02 / Published Packages</p>
+        <h2 class="section-h2">Live Packages Across 7 Public Registries</h2>
+        <p class="prose-measure mt-3 text-[15px] text-[var(--ink-2)] tabular">
+          {personalPackages.length} personal Sifr-Dev packages plus {argosPackages.length} published Argos Security SDKs verified live on npm, crates.io, pkg.go.dev, PyPI, RubyGems, Packagist, and pub.dev. (Argos Java and C# v1.1.0 are source-verified and tag-pending.)
+        </p>
+      </div>
+      <span class="font-mono text-xs text-[var(--ink-muted)] tabular">
+        {PUBLISHED_PACKAGES.length} verified live packages
+      </span>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Package</th>
+            <th scope="col">Registry</th>
+            <th scope="col">Language</th>
+            <th scope="col">Summary</th>
+            <th scope="col" class="num">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PUBLISHED_PACKAGES.map((pkg) => (
+            <tr>
+              <td class="whitespace-nowrap">
+                <div class="font-mono text-[13px] font-medium text-[var(--ink)]">{pkg.name}</div>
+                <div class="mt-0.5 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+                  {pkg.version} | {pkg.scope}
+                </div>
+              </td>
+              <td class="whitespace-nowrap font-mono text-xs text-[var(--ink-2)]">
+                {pkg.registry}
+              </td>
+              <td class="whitespace-nowrap font-mono text-xs text-[var(--ink-2)]">
+                {pkg.language}
+              </td>
+              <td class="text-sm leading-[1.45] text-[var(--ink-2)]">
+                {pkg.summary}
+              </td>
+              <td class="num whitespace-nowrap">
+                <a
+                  href={pkg.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-accent font-mono text-xs font-medium"
+                >
+                  Registry -&gt;
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--border)] bg-[var(--bg-alt)] p-5">
       <div>
         <p class="eyebrow m-0">Full Repository Archive</p>
         <p class="m-0 mt-1 text-sm text-[var(--ink-2)]">
-          Additional systems utilities, compiler prototypes, and benchmark harnesses are maintained publicly on GitHub.
+          All 56 public source repositories, compiler bootstraps, and benchmark harnesses are maintained publicly on GitHub.
         </p>
       </div>
       <a

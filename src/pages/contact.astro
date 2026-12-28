@@ -11,7 +11,7 @@ import { IDENTITY } from '../data/receipts';
     <p class="eyebrow m-0 mb-3">05 / Direct Contact</p>
     <h1 class="display-h1">Contact</h1>
     <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
-      For inference systems engineering roles, CUDA/Triton kernel collaboration, or arXiv endorsement correspondence. Messages dispatch through Cloudflare Pages Functions via Resend, with direct email fallback below.
+      For AI infrastructure, CUDA/Triton kernel engineering, backend/security systems roles, or arXiv endorsement correspondence. Messages dispatch through Cloudflare Workers via Resend, with direct email fallback below.
     </p>
   </section>
 
@@ -140,6 +140,19 @@ import { IDENTITY } from '../data/receipts';
                   class="link-accent"
                 >
                   github.com/{IDENTITY.handle}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--ink-muted)]">LINKEDIN</dt>
+              <dd class="m-0 mt-1">
+                <a
+                  href={IDENTITY.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-accent"
+                >
+                  {IDENTITY.linkedinLabel}
                 </a>
               </dd>
             </div>

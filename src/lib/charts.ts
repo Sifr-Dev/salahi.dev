@@ -209,7 +209,7 @@ export function renderArgosArchitectureSvg(standalone = false): string {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="argos-arch-title argos-arch-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="argos-arch-title">Argos Security 9-Language Middleware Architecture</title>
-  <desc id="argos-arch-desc">Inbound HTTP requests flow through an in-process inspection policy engine distributed across 9 language SDKs: Go, TypeScript/Node, Python, Ruby, Rust, PHP, Elixir, Java, and C#.</desc>
+  <desc id="argos-arch-desc">Inbound HTTP requests flow through an in-process inspection policy engine distributed across 9 language SDKs: Go, TypeScript/JS, Python, Ruby, Rust, PHP, Dart, Java, and C#.</desc>
   ${bgRect}
   <defs>
     <marker id="argos-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -564,35 +564,22 @@ export function renderPhantomCardSvg(): string {
 
 export function renderArgosCardSvg(): string {
   const p = INLINE_PALETTE;
-  const compactLabels: readonly { lang: string; fw: string }[] = [
-    { lang: 'Go', fw: 'net/http, Gin' },
-    { lang: 'TS / Node', fw: 'Express, Hono' },
-    { lang: 'Python', fw: 'FastAPI, Django' },
-    { lang: 'Ruby', fw: 'Rack, Rails' },
-    { lang: 'Rust', fw: 'Tower, Axum' },
-    { lang: 'PHP', fw: 'PSR-15, Laravel' },
-    { lang: 'Elixir', fw: 'Plug, Phoenix' },
-    { lang: 'Java', fw: 'Servlet, Spring' },
-    { lang: 'C#', fw: 'ASP.NET Core' },
-  ];
-
-  const cells = compactLabels
-    .map((item, idx) => {
-      const col = idx % 3;
-      const row = Math.floor(idx / 3);
-      const x = 12 + col * 121;
-      const y = 86 + row * 52;
-      return `
+  const cells = ARGOS_SDKS.map((sdk, idx) => {
+    const col = idx % 3;
+    const row = Math.floor(idx / 3);
+    const x = 12 + col * 121;
+    const y = 86 + row * 52;
+    const shortLang = sdk.language === 'TypeScript / JS' ? 'TS / JS' : sdk.language;
+    return `
     <rect x="${x}" y="${y}" width="114" height="44" fill="${p.bgCode}" stroke="${p.border}"/>
-    <text x="${x + 9}" y="${y + 19}" fill="${p.ink}" font-size="13.5" font-weight="500">${item.lang}</text>
-    <text x="${x + 9}" y="${y + 35}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.8">${item.fw}</text>
+    <text x="${x + 9}" y="${y + 19}" fill="${p.ink}" font-size="13.5" font-weight="500">${shortLang}</text>
+    <text x="${x + 9}" y="${y + 35}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.2">${sdk.cardRuntime}</text>
     `;
-    })
-    .join('');
+  }).join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 248" role="img" aria-labelledby="argos-card-title argos-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="argos-card-title">Argos Security 9-SDK Middleware Matrix</title>
-  <desc id="argos-card-desc">In-process HTTP inspection middleware shared across 9 language SDKs: Go, TypeScript/Node, Python, Ruby, Rust, PHP, Elixir, Java, and C#.</desc>
+  <desc id="argos-card-desc">In-process HTTP inspection middleware shared across 9 language SDKs: Go, TypeScript/JS, Python, Ruby, Rust, PHP, Dart, Java, and C#.</desc>
   <defs>
     <marker id="ac-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.accent}"/>

@@ -5,6 +5,7 @@ import {
   EPSDELTA_TOTALS,
   IDENTITY,
   PHANTOM_BENCHMARKS,
+  PUBLISHED_PACKAGES,
   RESEARCH_PAPERS,
   SYSTEMS,
   UPSTREAM_PRS,
@@ -28,7 +29,7 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
           {IDENTITY.affiliation}
         </p>
         <p class="mt-1 font-mono text-xs text-[var(--ink-muted)]">
-          {IDENTITY.email} | {IDENTITY.domain} | github.com/{IDENTITY.handle} | {IDENTITY.xHandle}
+          {IDENTITY.email} | {IDENTITY.domain} | github.com/{IDENTITY.handle} | {IDENTITY.linkedinLabel} | {IDENTITY.xHandle}
         </p>
       </div>
 
@@ -167,6 +168,7 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
           <li>Phantom vs Qt6 / GTK4: {PHANTOM_BENCHMARKS[0].cpuFrameMs.toFixed(2)} ms vs {PHANTOM_BENCHMARKS[1].cpuFrameMs.toFixed(2)} ms / {PHANTOM_BENCHMARKS[2].cpuFrameMs.toFixed(2)} ms CPU; {PHANTOM_BENCHMARKS[0].peakRssMb.toFixed(1)} MB RSS.</li>
           <li>EpsDelta: {formatInt(EPSDELTA_TOTALS.realSosdQueries)} real SOSD queries (0 failures); PGM {EPSDELTA_SOSD[0].pgmNs} ns (books), RMI {EPSDELTA_SOSD[3].rmiNs} ns (wiki).</li>
           <li>SIFR-ENGINE: 43/43 kernels PASS, 54.75 tok/s @ 1024 tok (7740 MiB), L4 PPL 9.0936 vs 8.6864 baseline.</li>
+          <li>Published Packages: {PUBLISHED_PACKAGES.length} live packages across npm, crates.io, pkg.go.dev, PyPI, RubyGems, Packagist, and pub.dev.</li>
         </ul>
       </div>
     </div>

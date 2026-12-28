@@ -34,7 +34,7 @@ const counts = getPrCounts();
     </div>
 
     <p class="m-0 font-mono text-[13px] text-[var(--ink-muted)] tabular" data-pr-count>
-      Showing {counts.all} of {counts.all} verified upstream pull requests
+      Showing {counts.all} of {counts.all} verified upstream PRs ({counts.ai} AI / Kernels, {counts.backend} Backend / DevTools)
     </p>
   </div>
 
@@ -42,7 +42,7 @@ const counts = getPrCounts();
     <table class="data-table">
       <thead>
         <tr>
-          <th scope="col">Pull Request</th>
+          <th scope="col">Pull Request &amp; Track</th>
           <th scope="col">Status</th>
           <th scope="col">Summary &amp; Verification Receipt</th>
           <th scope="col" class="num">Date</th>
@@ -50,7 +50,7 @@ const counts = getPrCounts();
       </thead>
       <tbody>
         {UPSTREAM_PRS.map((pr) => (
-          <tr data-pr-row data-status={pr.status}>
+          <tr data-pr-row data-status={pr.status} data-track={pr.track}>
             <td class="whitespace-nowrap">
               <div class="font-mono text-[13px]">
                 <a
@@ -62,8 +62,18 @@ const counts = getPrCounts();
                   {pr.id}
                 </a>
               </div>
-              <div class="mt-1 font-mono text-[11.5px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
-                {pr.area}
+              <div class="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.04em]">
+                <span
+                  class:list={[
+                    'border px-1.5 py-0.5',
+                    pr.track === 'AI / KERNELS'
+                      ? 'border-[var(--border)] bg-[var(--bg-code)] text-[var(--ink-2)]'
+                      : 'border-[var(--accent)]/40 bg-[var(--bg-alt)] text-[var(--accent)]',
+                  ]}
+                >
+                  {pr.track}
+                </span>
+                <span class="text-[var(--ink-muted)]">{pr.area}</span>
               </div>
             </td>
             <td class="whitespace-nowrap">
@@ -121,6 +131,8 @@ const counts = getPrCounts();
         btn.addEventListener('click', function () {
           var filter = btn.getAttribute('data-pr-filter') || 'ALL';
           var visible = 0;
+          var aiCount = 0;
+          var backendCount = 0;
 
           buttons.forEach(function (b) {
             var active = b === btn;
@@ -130,14 +142,27 @@ const counts = getPrCounts();
 
           rows.forEach(function (row) {
             var status = row.getAttribute('data-status');
+            var track = row.getAttribute('data-track');
             var show = filter === 'ALL' || status === filter;
             row.hidden = !show;
-            if (show) visible += 1;
+            if (show) {
+              visible += 1;
+              if (track === 'AI / KERNELS') aiCount += 1;
+              else backendCount += 1;
+            }
           });
 
           if (countEl) {
             countEl.textContent =
-              'Showing ' + visible + ' of ' + total + ' verified upstream pull requests';
+              'Showing ' +
+              visible +
+              ' of ' +
+              total +
+              ' verified upstream PRs (' +
+              aiCount +
+              ' AI / Kernels, ' +
+              backendCount +
+              ' Backend / DevTools)';
           }
         });
       });
