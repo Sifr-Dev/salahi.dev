@@ -183,7 +183,7 @@ function main() {
       },
     },
     assets: {
-      htmlHandling: 'auto-trailing-slash',
+      htmlHandling: 'drop-trailing-slash',
       notFoundHandling: '404-page',
       runWorkerFirst: [
         '/api/*',
