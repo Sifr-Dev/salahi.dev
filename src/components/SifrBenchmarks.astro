@@ -1,0 +1,50 @@
+---
+import { SIFR_GATE_TABLE } from '../data/receipts';
+import { renderSifrArchitectureSvg } from '../lib/charts';
+
+const archSvg = renderSifrArchitectureSvg(false);
+---
+
+<div class="space-y-6">
+  <div class="overflow-hidden bg-[var(--bg)]" set:html={archSvg} />
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="m-0 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+      Artifact: mistral5_nano_v78_lossless_mxfp4_i8row.sifr (54.009 GB, 4.5386 bpw).
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a href="/data/sifr-engine-benchmarks.csv" download class="btn btn-ghost">Download CSV</a>
+      <a href="/data/sifr-engine-architecture.svg" download class="btn btn-ghost">Download SVG</a>
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Gate</th>
+          <th scope="col">Scope &amp; Hardware</th>
+          <th scope="col">Measured Metric</th>
+          <th scope="col">Receipt Detail</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SIFR_GATE_TABLE.map((row) => (
+          <tr>
+            <td class="whitespace-nowrap font-mono text-xs font-medium">{row.gate}</td>
+            <td>
+              <div class="text-xs font-medium text-[var(--ink)]">{row.scope}</div>
+              <div class="mt-0.5 font-mono text-[11px] text-[var(--ink-muted)]">{row.hardware}</div>
+            </td>
+            <td class="font-mono text-xs font-medium tabular">{row.metric}</td>
+            <td class="text-xs text-[var(--ink-2)] tabular">{row.result}</td>
+            <td class="whitespace-nowrap">
+              <span class="status-tag status-pass">{row.status}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

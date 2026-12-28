@@ -1,0 +1,65 @@
+---
+title: SIFR-ENGINE
+slugId: sifr-engine
+subtitle: Single-file MXFP4 + INT8-row quantization and VRAM-streaming CUDA inference engine for 95B-parameter MoE models on 8 GB GPUs
+category: GPU Inference
+order: 1
+updated: "2026-12-27"
+summary: Single-file MXFP4 + INT8-row quantization and VRAM-streaming CUDA inference engine for 95B-parameter MoE models (54.009 GB, 4.5386 bpw) on consumer 8 GB GPUs.
+readingTime: 8 min read
+---
+
+import SifrBenchmarks from '../../components/SifrBenchmarks.astro';
+
+## Overview
+
+SIFR-ENGINE is a standalone CUDA C++ inference engine designed to execute 95B-parameter Mixture-of-Experts (MoE) checkpoints (`mistral5_nano_v78_lossless_mxfp4_i8row.sifr`, `54.009 GB`, `4.5386 bpw`) inside an 8 GB consumer VRAM envelope. Instead of treating low-VRAM execution as an unverified fallback, every kernel and quantization path is gated against bit-exact parity checks, negative-control tests, and cold-cache perplexity evaluations.
+
+The design targets Ada Lovelace (`sm_89`, RTX 4060) and datacenter L4 (`sm_89`, 24 GB) GPUs with explicit memory bounds rather than relying on implicit OS page-cache residency.
+
+## Architecture
+
+Weights are packed into a single self-describing `.sifr` artifact combining microscaling 4-bit floating-point (`MXFP4`) blocks for MoE expert projections with per-row `INT8` quantization for sensitive dense layers. For each 32-element weight block $b$ with shared E8M0 exponent scale $s_b$, the dequantized value is recovered directly in registers during fused GEMV execution:
+
+$$
+\hat{w}_{b,i} = s_b \cdot q_{b,i}, \quad q_{b,i} \in \text{FP4}_{\text{E2M1}}, \quad s_b = 2^{e_b - 127}
+$$
+
+At runtime, active experts are staged from NVMe storage through a bounded `10 GB` pinned host memory pool into an `8 GB` VRAM expert cache. Hot experts and the KV cache remain resident on device while cold experts stream over PCIe DMA without saturating host page cache (`--no-page-cache`).
+
+```cpp
+// Fused sm_89 MXFP4 register dequantization inside warp-level GEMV reduction
+__device__ __forceinline__ float mxfp4_dot_block32(
+    const uint32_t packed_nibbles[4],
+    const uint8_t e8m0_scale,
+    const float* __restrict__ act_tile) {
+  const float scale = __uint_as_float(static_cast<uint32_t>(e8m0_scale) << 23);
+  float acc = 0.0f;
+  #pragma unroll
+  for (int w = 0; w < 4; ++w) {
+    uint32_t word = packed_nibbles[w];
+    #pragma unroll
+    for (int k = 0; k < 8; ++k) {
+      const float weight = decode_e2m1(word & 0xFu);
+      acc = fmaf(weight, act_tile[w * 8 + k], acc);
+      word >>= 4;
+    }
+  }
+  return acc * scale;
+}
+```
+
+## Benchmarks
+
+Every release gate is recorded as a verifiable receipt. Gate 1 validates all `43/43` CUDA kernels on RTX 4060 (`sm_89`) with `0` wrong GEMVs and `1020` negative control checks. Gate A bounds KV-cache perplexity drift to `0.8434%` (FP16) and `1.0012%` (INT8). Gate B verifies `max_abs = 0.0` exact parity at `64`, `512`, and `2048` tokens while sustaining `54.75 tok/s` (`5.84x`, `7740 MiB`) at `1024` tokens and `52.07 tok/s` (`5.36x`, `7756 MiB`) at `4096` tokens.
+
+On L4-24GB under strict `--no-page-cache` conditions (`8 GB` VRAM + `10 GB` RAM, WikiText-2, 256 tokens), v7.8 records `9.0936` perplexity against the `8.6864` baseline (`95.31%` retention, Pearson correlation `0.99283`), reaching `3.44` / `4.49` tok/s cold/warm (`8.48` tok/s warm when given `16 GB` VRAM).
+
+<SifrBenchmarks />
+
+## Artifacts
+
+- Source repository: [github.com/Sifr-Dev/sifr-engine](https://github.com/Sifr-Dev/sifr-engine)
+- Quantized checkpoint artifact (`54.009 GB`, `4.5386 bpw`): [huggingface.co/Sifr-Dev/sifr-mistral5-nano-95b](https://huggingface.co/Sifr-Dev/sifr-mistral5-nano-95b)
+- Benchmark ledger CSV: [sifr-engine-benchmarks.csv](/data/sifr-engine-benchmarks.csv)
+- Pipeline diagram SVG: [sifr-engine-architecture.svg](/data/sifr-engine-architecture.svg)

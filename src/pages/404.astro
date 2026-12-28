@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 Not Found" description="The requested route does not exist on salahi.dev.">
+  <section class="band">
+    <p class="eyebrow m-0 mb-3">HTTP 404 / Route Not Found</p>
+    <h1 class="display-h1">Page not found</h1>
+    <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
+      The requested path does not exist. Legacy routes under /work, /lab, and /corpus redirect permanently to /systems and /research on Cloudflare Pages.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-2.5">
+      <a href="/" class="btn btn-primary">Return Home</a>
+      <a href="/systems" class="btn btn-ghost">Systems Index</a>
+      <a href="/research" class="btn btn-ghost">Research</a>
+    </div>
+  </section>
+</BaseLayout>

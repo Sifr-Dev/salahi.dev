@@ -1,0 +1,102 @@
+---
+title: Running a 95B MoE Model Inside 8 GB VRAM with MXFP4 and INT8-Row Kernels
+description: Architecture, quantization math, and Gate 1/A/B/L4 verification receipts behind SIFR-ENGINE on RTX 4060 (sm_89) and L4-24GB.
+date: "2026-12-26"
+tag: GPU Kernels
+readingTime: 9 min read
+featured: true
+---
+
+import SifrBenchmarks from '../../components/SifrBenchmarks.astro';
+
+## The Memory Wall for 95B Sparse Models
+
+Modern Mixture-of-Experts (MoE) checkpoints decouple active FLOPs per token from total parameter count, yet static weight storage still dominates deployment cost. A 95B-parameter checkpoint stored in BF16 requires roughly `190 GB` of memory before accounting for KV cache or activation buffers. Even naive 4-bit quantization leaves over `50 GB` of parameters, far exceeding an `8 GB` consumer GPU such as an RTX 4060 (`sm_89`).
+
+SIFR-ENGINE solves this constraint through two coupled decisions: a single-file mixed-precision container (`mistral5_nano_v78_lossless_mxfp4_i8row.sifr`, `54.009 GB`, `4.5386 bpw`) and a deterministic VRAM-streaming execution loop backed by a bounded `10 GB` pinned host staging pool.
+
+## Mixed MXFP4 and INT8-Row Quantization
+
+Uniform 4-bit quantization degrades sensitive projections (such as routing gates, embeddings, and selected attention weights) disproportionately relative to sparse MoE expert FFN blocks. SIFR-ENGINE therefore splits tensors into two precision tiers:
+
+1. **MXFP4 (E2M1 + shared E8M0 block scale)** for bulk MoE expert matrices, grouping every 32 weights into a microscaling block $b$:
+
+$$
+w_{b,i} \approx s_b \cdot q_{b,i}, \qquad s_b = 2^{e_b - 127}, \qquad q_{b,i} \in \text{FP4}_{\text{E2M1}}
+$$
+
+2. **Per-row INT8** for precision-sensitive dense rows, preserving row-wise dynamic range $\alpha_r = \max_j |W_{r,j}| / 127$:
+
+$$
+\hat{W}_{r,j} = \alpha_r \cdot \operatorname{round}\!\left(\operatorname{clip}\!\left(\frac{W_{r,j}}{\alpha_r}, -127, 127\right)\right)
+$$
+
+Across the full 95B checkpoint, this hybrid layout lands at `4.5386` bits per weight (`54.009 GB` total on disk), retaining `95.31%` of baseline WikiText-2 quality (`9.0936` vs `8.6864` baseline, Pearson `0.99283`).
+
+## Fused sm_89 GEMV and Expert Streaming
+
+During single-token decode, MoE layers are strictly bandwidth-bound. Materializing dequantized FP16 weight tensors into global VRAM before GEMV wastes both memory capacity and L2 bandwidth. Instead, SIFR-ENGINE fuses E2M1 nibble unpacking and E8M0 scaling directly inside warp-level GEMV reductions:
+
+```cpp
+__device__ __forceinline__ float decode_e2m1(uint32_t nibble) {
+  static constexpr float LUT[16] = {
+     0.0f,  0.5f,  1.0f,  1.5f,  2.0f,  3.0f,  4.0f,  6.0f,
+    -0.0f, -0.5f, -1.0f, -1.5f, -2.0f, -3.0f, -4.0f, -6.0f,
+  };
+  return LUT[nibble & 0xFu];
+}
+
+__global__ void mxfp4_gemv_sm89(
+    const uint32_t* __restrict__ w_packed,
+    const uint8_t* __restrict__ w_scales,
+    const float* __restrict__ x,
+    float* __restrict__ y,
+    int rows,
+    int cols_blocks) {
+  const int row = blockIdx.x * blockDim.y + threadIdx.y;
+  if (row >= rows) return;
+
+  float acc = 0.0f;
+  for (int b = threadIdx.x; b < cols_blocks; b += 32) {
+    const int base = row * cols_blocks + b;
+    const float scale = __uint_as_float(static_cast<uint32_t>(w_scales[base]) << 23);
+    const uint32_t* blk = w_packed + base * 4;
+    const float* xb = x + b * 32;
+    float block_sum = 0.0f;
+    #pragma unroll
+    for (int w = 0; w < 4; ++w) {
+      uint32_t word = blk[w];
+      #pragma unroll
+      for (int k = 0; k < 8; ++k) {
+        block_sum = fmaf(decode_e2m1(word), xb[w * 8 + k], block_sum);
+        word >>= 4;
+      }
+    }
+    acc = fmaf(block_sum, scale, acc);
+  }
+
+  for (int offset = 16; offset > 0; offset >>= 1) {
+    acc += __shfl_down_sync(0xffffffffu, acc, offset);
+  }
+  if (threadIdx.x == 0) {
+    y[row] = acc;
+  }
+}
+```
+
+At runtime, the engine enforces an explicit `8 GB` VRAM budget. Hot experts remain pinned inside the VRAM cache (`7740 MiB` at `1024` tokens, `7756 MiB` at `4096` tokens), while cold experts stream asynchronously through the `10 GB` pinned host buffer. Benchmarking with `--no-page-cache` ensures measured cold/warm throughput (`3.44` / `4.49` tok/s on L4 with `8 GB` VRAM + `10 GB` RAM, scaling to `8.48` tok/s warm on `16 GB` VRAM) reflects real storage-to-GPU streaming rather than accidental Linux page-cache hits.
+
+## Gate 1, Gate A, Gate B, and L4 Receipts
+
+Performance claims without correctness receipts fail fast on low-bit kernels. SIFR-ENGINE gates every build on four explicit checkpoints:
+
+- **Gate 1 (Kernel Correctness):** `43/43` CUDA kernels pass on RTX 4060 (`sm_89`), with `0` wrong GEMVs and `1020` negative-control checks designed to catch silent stride or scale mismatches.
+- **Gate A (KV-Cache Quality):** Perplexity delta holds at `0.8434%` (FP16 KV) and `1.0012%` (INT8 KV).
+- **Gate B (Exactness and Speed):** `max_abs = 0.0` bit-exact parity at `64`, `512`, and `2048` tokens; `54.75 tok/s` (`5.84x`, `7740 MiB`) at `1024` tokens; `52.07 tok/s` (`5.36x`, `7756 MiB`) at `4096` tokens.
+- **v7.8 L4-24GB Cold Evaluation:** WikiText-2 perplexity `9.0936` vs `8.6864` baseline (`95.31%` retention, Pearson `0.99283`) under `--no-page-cache`.
+
+<SifrBenchmarks />
+
+## Takeaways
+
+Running frontier-scale sparse checkpoints on consumer memory budgets is primarily a systems accounting problem. By locking every kernel to negative-control harnesses, enforcing `--no-page-cache` during end-to-end streaming benchmarks, and combining register-level MXFP4 dequantization with INT8-row precision retention, SIFR-ENGINE turns an 8 GB card into a predictable inference target for 95B MoE models.

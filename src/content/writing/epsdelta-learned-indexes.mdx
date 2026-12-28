@@ -1,0 +1,65 @@
+---
+title: "When Learned Indexes Actually Pay Off: 28M+ SOSD Queries in EpsDelta"
+description: "Held-out median latencies, zero-failure correctness verification, and exact break-even query volumes across books, fb, osm, and wiki."
+date: "2026-12-24"
+tag: Empirical ML Systems
+readingTime: 8 min read
+featured: true
+---
+
+import EpsDeltaTable from '../../components/EpsDeltaTable.astro';
+
+## Why Median Latency Alone Misleads
+
+Learned index benchmarks often spotlight peak lookup speed while omitting the build cost required to fit the underlying cumulative distribution function (CDF) model. In real storage engines and read-mostly analytics indexes, an index only wins if its per-query savings amortize the construction overhead over the workload's actual query lifetime.
+
+In [EpsDelta](https://doi.org/10.5281/zenodo.25631824) (solo-authored 23-page preprint on Zenodo), we evaluated four static ordered-key lookup structures in C++20 across the real SOSD distributions (`books`, `fb`, `osm`, `wiki`) and synthetic workloads: branchless Binary Search, B+ Trees, Recursive Model Indexes (RMI), and Piecewise Geometric Model (PGM) indexes.
+
+## Error-Bounded Prediction and Break-Even Volume
+
+An $\varepsilon$-bounded learned index such as PGM maps a sorted key $k$ to an approximate rank $\hat{p}(k)$ guaranteed to lie within $\pm \varepsilon$ of the true position $p(k)$:
+
+$$
+|p(k) - \hat{p}(k)| \le \varepsilon
+$$
+
+Lookup then reduces to a cache-local search inside the bounded interval $[\max(0, \hat{p}(k) - \varepsilon), \min(n - 1, \hat{p}(k) + \varepsilon)]$. However, fitting segments incurs a build time $T_{\text{build}}^{\text{learned}} > T_{\text{build}}^{\text{base}}$. Letting $L_{\text{base}}$ and $L_{\text{learned}}$ denote the held-out median latencies per query, the exact break-even query volume $Q^*$ required to amortize build overhead is:
+
+$$
+Q^* = \frac{T_{\text{build}}^{\text{learned}} - T_{\text{build}}^{\text{base}}}{L_{\text{base}} - L_{\text{learned}}}
+$$
+
+When workload lifetime $Q < Q^*$, a zero-build structure such as branchless binary search over a sorted array remains faster end-to-end despite higher per-query latency.
+
+## Zero-Failure Verification Before Timing
+
+Before recording timing percentiles, the harness executes an exhaustive correctness sweep across every index structure and distribution. Across `28,000,576` (`28M+`) real SOSD queries (recorded in `correctness_test.log`) plus `35,067,327` synthetic queries, EpsDelta verifies `0` lookup failures against exact ground-truth lower-bound semantics.
+
+```cpp
+// Bounded local refinement after model prediction with strict [0, n) clamping
+inline std::size_t bounded_lower_bound(
+    const std::uint64_t* keys,
+    std::size_t n,
+    std::uint64_t target,
+    std::size_t pred,
+    std::size_t eps) noexcept {
+  const std::size_t lo = (pred > eps) ? (pred - eps) : 0;
+  const std::size_t hi = (pred + eps + 1 < n) ? (pred + eps + 1) : n;
+  return static_cast<std::size_t>(
+      std::lower_bound(keys + lo, keys + hi, target) - keys);
+}
+```
+
+## Held-Out SOSD Results
+
+Across the four real SOSD datasets, learned indexes consistently beat both B+ Trees (`701.8` to `845.0 ns`) and branchless Binary Search (`386.6` to `436.7 ns`), though the winner depends on key-distribution regularity:
+
+- **PGM leads on three of four datasets:** `232.1 ns` on `books`, `320.0 ns` on `fb`, and `314.8 ns` on `osm`.
+- **RMI leads on `wiki`:** `298.8 ns` vs `321.5 ns` for PGM, while degrading on skewed `fb` (`550.5 ns`) and `osm` (`565.6 ns`) where branchless binary search (`420.7 ns` and `436.7 ns`) outperforms RMI.
+- **Amortization requires millions of queries:** Break-even query volumes land at `2,226,512` (`books`), `5,911,449` (`fb`), `4,664,403` (`osm`), and `4,033,407` (`wiki`).
+
+<EpsDeltaTable />
+
+## Practical Guidance
+
+If an immutable key table serves fewer than two to six million lookups before compaction or rebuild, branchless binary search avoids build amortization completely while maintaining predictable `386` to `437 ns` medians. Once query volume clears the dataset-specific break-even threshold, PGM provides the strongest all-around latency stability across skewed real-world distributions, with zero correctness regressions verified across `28,000,576` real SOSD queries.

@@ -1,0 +1,51 @@
+---
+import { EPSDELTA_SOSD, EPSDELTA_TOTALS, formatInt } from '../data/receipts';
+import { renderEpsDeltaChartSvg } from '../lib/charts';
+
+const chartSvg = renderEpsDeltaChartSvg(false);
+---
+
+<div class="space-y-6">
+  <div class="overflow-hidden bg-[var(--bg)]" set:html={chartSvg} />
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="m-0 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+      Verified over {formatInt(EPSDELTA_TOTALS.realSosdQueries)} real SOSD queries ({EPSDELTA_TOTALS.realSosdFailures} failures in {EPSDELTA_TOTALS.correctnessLog}) plus {formatInt(EPSDELTA_TOTALS.syntheticQueries)} synthetic queries.
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a href="/data/epsdelta-sosd.csv" download class="btn btn-ghost">Download CSV</a>
+      <a href="/data/epsdelta-sosd.svg" download class="btn btn-ghost">Download SVG</a>
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">SOSD Dataset</th>
+          <th scope="col" class="num">Binary Search (ns)</th>
+          <th scope="col" class="num">B+ Tree (ns)</th>
+          <th scope="col" class="num">RMI (ns)</th>
+          <th scope="col" class="num">PGM (ns)</th>
+          <th scope="col" class="num">Break-Even Queries</th>
+        </tr>
+      </thead>
+      <tbody>
+        {EPSDELTA_SOSD.map((row) => (
+          <tr>
+            <td class="font-mono text-xs font-medium">{row.label}</td>
+            <td class="num">{row.binarySearchNs.toFixed(1)}</td>
+            <td class="num">{row.bPlusTreeNs.toFixed(1)}</td>
+            <td class:list={['num', row.bestMethod === 'RMI' && 'cell-best']}>
+              {row.rmiNs.toFixed(1)}
+            </td>
+            <td class:list={['num', row.bestMethod === 'PGM' && 'cell-best']}>
+              {row.pgmNs.toFixed(1)}
+            </td>
+            <td class="num">{formatInt(row.breakEvenQueries)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

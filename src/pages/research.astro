@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResearchRow from '../components/ResearchRow.astro';
+import EpsDeltaTable from '../components/EpsDeltaTable.astro';
+import { EPSDELTA_TOTALS, IDENTITY, RESEARCH_PAPERS } from '../data/receipts';
+---
+
+<BaseLayout
+  title="Research"
+  description="Solo-authored empirical ML systems and quantization preprints by Mohamed Abdullah Salahi, with Zenodo DOIs, BibTeX, and reproducible SOSD receipts."
+>
+  <section class="band band-tight">
+    <p class="eyebrow m-0 mb-3">02 / Research &amp; Preprints</p>
+    <h1 class="display-h1">Empirical Monographs &amp; Preprints</h1>
+    <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
+      Independent, solo-authored empirical systems studies by {IDENTITY.name}. Every reported claim, figure, and latency table is generated directly from saved checkpoints and verification receipts.
+    </p>
+  </section>
+
+  <section class="band">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+      <h2 class="section-h2">Publications Ledger</h2>
+      <span class="font-mono text-[11.5px] text-[var(--ink-muted)]">
+        100% Solo Authorship | Zenodo Archived
+      </span>
+    </div>
+
+    {RESEARCH_PAPERS.map((paper) => (
+      <ResearchRow paper={paper} expanded={false} />
+    ))}
+  </section>
+
+  <section class="band band-alt">
+    <div class="mb-6">
+      <p class="eyebrow m-0 mb-2">EpsDelta Empirical Benchmark</p>
+      <h2 class="section-h2">SOSD Held-Out Existing-Query Medians &amp; Break-Even Volumes</h2>
+      <p class="prose-measure mt-3 text-[15px] text-[var(--ink-2)] tabular">
+        Measured across {EPSDELTA_TOTALS.realSosdQueries.toLocaleString('en-US')} ({EPSDELTA_TOTALS.realSosdQueriesShort}) real SOSD queries with {EPSDELTA_TOTALS.realSosdFailures} correctness failures ({EPSDELTA_TOTALS.correctnessLog}), plus {EPSDELTA_TOTALS.syntheticQueries.toLocaleString('en-US')} synthetic queries. Lower median latency (ns) is better; emerald cells mark the winning structure per dataset.
+      </p>
+    </div>
+
+    <EpsDeltaTable />
+  </section>
+</BaseLayout>

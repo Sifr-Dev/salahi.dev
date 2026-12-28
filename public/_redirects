@@ -1,0 +1,5 @@
+/work /systems 301
+/work/:slug /systems/:slug 301
+/lab /research 301
+/corpus /research 301
+/writing/sifr-engine-quantization /writing/mistral5-cuda 301

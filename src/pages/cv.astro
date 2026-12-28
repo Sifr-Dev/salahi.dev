@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  EPSDELTA_SOSD,
+  EPSDELTA_TOTALS,
+  IDENTITY,
+  PHANTOM_BENCHMARKS,
+  RESEARCH_PAPERS,
+  SYSTEMS,
+  UPSTREAM_PRS,
+  formatInt,
+} from '../data/receipts';
+
+const mergedPrs = UPSTREAM_PRS.filter((p) => p.status === 'MERGED');
+const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
+---
+
+<BaseLayout
+  title="CV"
+  description={`Curriculum Vitae of ${IDENTITY.name}: GPU kernels, low-bit LLM inference engines, empirical ML systems, and upstream open source.`}
+>
+  <section class="band band-tight">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow m-0 mb-2">Curriculum Vitae</p>
+        <h1 class="display-h1">{IDENTITY.name}</h1>
+        <p class="mt-3 text-sm text-[var(--ink-2)]">
+          {IDENTITY.affiliation}
+        </p>
+        <p class="mt-1 font-mono text-xs text-[var(--ink-muted)]">
+          {IDENTITY.email} | {IDENTITY.domain} | github.com/{IDENTITY.handle} | {IDENTITY.xHandle}
+        </p>
+      </div>
+
+      <div class="no-print flex flex-wrap gap-2.5">
+        <a href="/cv.pdf" download class="btn btn-primary">Download PDF</a>
+        <button type="button" id="print-cv-btn" class="btn btn-ghost">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <p class="prose-measure mt-5 border-t border-[var(--border)] pt-5 text-[15px] text-[var(--ink-2)]">
+      {IDENTITY.shortBio} Focus areas: {IDENTITY.focus}.
+    </p>
+  </section>
+
+  <!-- Selected Systems -->
+  <section class="band band-tight">
+    <p class="eyebrow m-0 mb-4">01 / Engineered Systems</p>
+    <div class="space-y-6">
+      {SYSTEMS.map((sys) => (
+        <div class="border-b border-[var(--border)] pb-5 last:border-b-0 last:pb-0">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="subsection-h3">
+              {sys.name} <span class="font-normal text-[var(--ink-2)]">({sys.subtitle})</span>
+            </h2>
+            <span class="font-mono text-xs font-medium text-[var(--accent)] tabular">
+              {sys.headlineMetric}
+            </span>
+          </div>
+          <p class="mt-1.5 text-sm text-[var(--ink-2)]">{sys.summary}</p>
+          <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+            {sys.metrics.map((m) => (
+              <span>
+                <strong class="font-medium text-[var(--ink)]">{m.label}:</strong> {m.value}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="band band-alt band-tight">
+    <p class="eyebrow m-0 mb-4">02 / Solo-Authored Research &amp; Preprints</p>
+    <div class="space-y-6">
+      {RESEARCH_PAPERS.map((paper) => (
+        <div class="border-b border-[var(--border)] pb-5 last:border-b-0 last:pb-0">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="subsection-h3">{paper.title}</h2>
+            <span class="font-mono text-xs text-[var(--ink-muted)]">{paper.date}</span>
+          </div>
+          <p class="mt-1 font-mono text-[11.5px] text-[var(--ink-muted)]">
+            Sole Author: {paper.author} | DOI: {paper.doi} | {paper.venueStatus}
+          </p>
+          <ul class="mt-2 list-square space-y-1 pl-4 text-sm text-[var(--ink-2)] tabular">
+            {paper.keyReceipts.map((r) => (
+              <li>{r}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Upstream Open Source -->
+  <section class="band band-tight">
+    <p class="eyebrow m-0 mb-4">03 / Upstream Open Source Contributions</p>
+
+    <h2 class="subsection-h3 mb-3">Merged Pull Requests ({mergedPrs.length})</h2>
+    <div class="data-table-wrap mb-6">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Pull Request</th>
+            <th scope="col">Summary</th>
+            <th scope="col">Receipt</th>
+            <th scope="col" class="num">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {mergedPrs.map((pr) => (
+            <tr>
+              <td class="whitespace-nowrap font-mono text-xs font-medium">{pr.id}</td>
+              <td class="text-xs">{pr.title}</td>
+              <td class="font-mono text-[11px] text-[var(--ink-2)] tabular">{pr.receipt}</td>
+              <td class="num text-xs text-[var(--ink-muted)]">{pr.date}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="subsection-h3 mb-3">Open Pull Requests ({openPrs.length})</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Pull Request</th>
+            <th scope="col">Summary</th>
+            <th scope="col">Receipt</th>
+            <th scope="col" class="num">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {openPrs.map((pr) => (
+            <tr>
+              <td class="whitespace-nowrap font-mono text-xs font-medium">{pr.id}</td>
+              <td class="text-xs">{pr.title}</td>
+              <td class="font-mono text-[11px] text-[var(--ink-2)] tabular">{pr.receipt}</td>
+              <td class="num text-xs text-[var(--ink-muted)]">{pr.date}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Compact Verification Summary -->
+  <section class="band band-alt band-tight">
+    <p class="eyebrow m-0 mb-4">04 / Key Benchmark Receipts &amp; Education</p>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="border border-[var(--border)] bg-[var(--bg)] p-4">
+        <h2 class="subsection-h3 mb-2">Education &amp; Technical Focus</h2>
+        <p class="m-0 text-sm font-medium text-[var(--ink)]">{IDENTITY.affiliation}</p>
+        <p class="m-0 mt-2 text-xs text-[var(--ink-2)]">
+          Languages &amp; Systems: CUDA C++ (sm_89), C++20, Zig 0.17.1, Rust, Triton, Python, Go, Java 27, TypeScript.
+        </p>
+        <p class="m-0 mt-2 text-xs text-[var(--ink-2)]">
+          Domains: {IDENTITY.focus}.
+        </p>
+      </div>
+
+      <div class="border border-[var(--border)] bg-[var(--bg)] p-4">
+        <h2 class="subsection-h3 mb-2">Verified Empirical Summary</h2>
+        <ul class="m-0 list-square space-y-1 pl-4 font-mono text-[11.5px] text-[var(--ink-2)] tabular">
+          <li>Phantom vs Qt6 / GTK4: {PHANTOM_BENCHMARKS[0].cpuFrameMs.toFixed(2)} ms vs {PHANTOM_BENCHMARKS[1].cpuFrameMs.toFixed(2)} ms / {PHANTOM_BENCHMARKS[2].cpuFrameMs.toFixed(2)} ms CPU; {PHANTOM_BENCHMARKS[0].peakRssMb.toFixed(1)} MB RSS.</li>
+          <li>EpsDelta: {formatInt(EPSDELTA_TOTALS.realSosdQueries)} real SOSD queries (0 failures); PGM {EPSDELTA_SOSD[0].pgmNs} ns (books), RMI {EPSDELTA_SOSD[3].rmiNs} ns (wiki).</li>
+          <li>SIFR-ENGINE: 43/43 kernels PASS, 54.75 tok/s @ 1024 tok (7740 MiB), L4 PPL 9.0936 vs 8.6864 baseline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var printBtn = document.getElementById('print-cv-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+  })();
+</script>

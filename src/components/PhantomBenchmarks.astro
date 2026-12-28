@@ -1,0 +1,43 @@
+---
+import { PHANTOM_BENCHMARKS } from '../data/receipts';
+import { renderPhantomChartSvg } from '../lib/charts';
+
+const chartSvg = renderPhantomChartSvg(false, false);
+---
+
+<div class="space-y-6">
+  <div class="overflow-hidden bg-[var(--bg)]" set:html={chartSvg} />
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="m-0 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+      Same benchmark harness comparison. Phantom v0.3.0-rc.2 in Zig 0.17.1 (23,616 LOC, 208/208 tests).
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a href="/data/phantom-benchmarks.csv" download class="btn btn-ghost">Download CSV</a>
+      <a href="/data/phantom-benchmarks.svg" download class="btn btn-ghost">Download SVG</a>
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Toolkit</th>
+          <th scope="col" class="num">CPU Frame Time (ms)</th>
+          <th scope="col" class="num">Peak RSS (MB)</th>
+          <th scope="col">Measurement Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PHANTOM_BENCHMARKS.map((row) => (
+          <tr>
+            <td class="whitespace-nowrap font-medium">{row.toolkit}</td>
+            <td class:list={['num', row.isBest && 'cell-best']}>{row.cpuFrameMs.toFixed(2)}</td>
+            <td class:list={['num', row.isBest && 'cell-best']}>{row.peakRssMb.toFixed(1)}</td>
+            <td class="text-xs text-[var(--ink-2)] tabular">{row.notes}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+---
+import type { ResearchPaper } from '../data/receipts';
+
+interface Props {
+  paper: ResearchPaper;
+  expanded?: boolean;
+}
+
+const { paper, expanded = false } = Astro.props;
+---
+
+<article class="border-b border-[var(--border)] py-8 first:pt-0 last:border-b-0 last:pb-0">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
+    <div class="flex flex-col gap-1.5 font-mono text-[11.5px] text-[var(--ink-muted)]">
+      <span class="uppercase tracking-[0.05em] text-[var(--ink)]">
+        PAPER {paper.index} / {paper.date}
+      </span>
+      <span>Sole Author: {paper.author}</span>
+      {paper.pages && <span class="tabular">{paper.pages}</span>}
+      <div class="mt-1">
+        <span class="block text-[10px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">DOI</span>
+        <span class="block whitespace-nowrap text-[11px] text-[var(--ink-2)] tabular">
+          {paper.doi}
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium leading-[1.2] tracking-[-0.02em] text-[var(--ink)]">
+        {paper.title}
+      </h3>
+
+      <p class="mt-2 font-mono text-[11.5px] text-[var(--ink-muted)]">
+        {paper.venueStatus}
+      </p>
+
+      <p class="prose-measure mt-4 text-[15px] leading-[1.6] text-[var(--ink-2)]">
+        {paper.abstract}
+      </p>
+
+      <ul class="mt-4 list-none space-y-1.5 border-l border-[var(--border)] pl-4 text-sm text-[var(--ink-2)] tabular">
+        {paper.keyReceipts.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        <a
+          href={paper.doiUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Zenodo DOI / PDF
+        </a>
+        <a
+          href={paper.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost"
+        >
+          GitHub Repository
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          data-copy-text={paper.bibtex}
+          data-copy-label="Copy BibTeX"
+          data-bibtex-copy={paper.id}
+        >
+          Copy BibTeX
+        </button>
+      </div>
+
+      <details open={expanded} class="mt-4 border border-[var(--border)] bg-[var(--bg-code)]">
+        <summary class="cursor-pointer select-none px-4 py-2.5 font-mono text-[11.5px] uppercase tracking-[0.05em] text-[var(--ink-2)]">
+          BibTeX Citation ({paper.id})
+        </summary>
+        <pre class="m-0 overflow-x-auto border-t border-[var(--border)] px-4 py-3 font-mono text-xs leading-[1.55] text-[var(--ink)]"><code>{paper.bibtex}</code></pre>
+      </details>
+    </div>
+  </div>
+</article>

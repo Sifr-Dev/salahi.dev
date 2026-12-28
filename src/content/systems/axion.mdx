@@ -1,0 +1,36 @@
+---
+title: Axion
+slugId: axion
+subtitle: Zero-dependency C++20 transformer inference engine with scalar CPU reference and hand-written CUDA kernels
+category: Inference Tooling
+order: 4
+updated: "2026-12-27"
+summary: Zero-dependency C++20 transformer inference engine with scalar CPU reference kernels and hand-written CUDA kernels, fp32, fp16, and int8 weight paths, and parity benchmarks.
+readingTime: 5 min read
+---
+
+import { renderAxionDiagramSvg } from '../../lib/charts';
+
+## Overview
+
+Axion is a self-contained C++20 transformer inference engine built to be read, executed, and audited end to end without external runtime dependencies. It loads a single-file `AXN1` checkpoint (JSON header plus binary weight blob) and runs a complete decoder-only forward pass: embedding lookup, RMSNorm, fused QKV projection, causal self-attention with KV cache, output projection, SwiGLU MLP, residual connections, and output head.
+
+## Architecture
+
+To eliminate hidden drift between reference math and GPU execution, Axion maintains two independent arithmetic backends under one orchestration harness:
+
+- **Scalar C++20 Reference Path:** Single-threaded, deterministic, with zero BLAS and zero OpenMP dependencies.
+- **Hand-Written CUDA Path:** Plain CUDA C++ using one warp per output element for linear layers, block reductions for norms and dynamic quantization, and dedicated KV-cache append and attention kernels.
+
+<div class="my-6" set:html={renderAxionDiagramSvg(false)} />
+
+Each linear layer in the committed `AXN1` checkpoint stores both `fp32` and asymmetric per-output-channel `int8` weights directly, ensuring `int8` vs `fp32` evaluation measures true quantized weights rather than round-tripped dequantization.
+
+## Benchmarks
+
+The repository ships a `342,048`-parameter transformer checkpoint trained from scratch on a copy/induction task. Across `1,024` held-out sequences, the verification harness reports per-layer `int8`-vs-`fp32` error accounting, top-1 token agreement, perplexity, CPU/GPU logit parity, and `p50`/`p90` latency, achieving `100%` exact-copy accuracy in `fp32`, `fp16`, and `int8` on both CPU and CUDA.
+
+## Artifacts
+
+- Source repository: [github.com/Sifr-Dev/Axion](https://github.com/Sifr-Dev/Axion)
+- Related systems tooling: [Cairn Provenance Registry](/systems/cairn)

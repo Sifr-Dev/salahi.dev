@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { IDENTITY } from '../data/receipts';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Direct engineering and research contact for ${IDENTITY.name} (${IDENTITY.email}).`}
+>
+  <section class="band band-tight">
+    <p class="eyebrow m-0 mb-3">05 / Direct Contact</p>
+    <h1 class="display-h1">Contact</h1>
+    <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
+      For inference systems engineering roles, CUDA/Triton kernel collaboration, or arXiv endorsement correspondence. Messages dispatch through Cloudflare Pages Functions via Resend, with direct email fallback below.
+    </p>
+  </section>
+
+  <section class="band band-alt">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div class="border border-[var(--border)] bg-[var(--bg)] p-6 md:p-8">
+        <p class="eyebrow m-0 mb-5">Message Dispatch</p>
+
+        <form id="contact-form" class="space-y-5" novalidate>
+          <!-- Honeypot field -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class="mb-1.5 block font-mono text-[11.5px] uppercase tracking-[0.05em] text-[var(--ink-2)]">
+                Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                maxlength="120"
+                autocomplete="name"
+                placeholder="Your name"
+                class="w-full rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="mb-1.5 block font-mono text-[11.5px] uppercase tracking-[0.05em] text-[var(--ink-2)]">
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                maxlength="160"
+                autocomplete="email"
+                placeholder="you@domain.com"
+                class="w-full rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="subject" class="mb-1.5 block font-mono text-[11.5px] uppercase tracking-[0.05em] text-[var(--ink-2)]">
+              Subject
+            </label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              maxlength="160"
+              placeholder="Inference engineering / Research inquiry"
+              class="w-full rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="message" class="mb-1.5 block font-mono text-[11.5px] uppercase tracking-[0.05em] text-[var(--ink-2)]">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              minlength="10"
+              maxlength="4000"
+              placeholder="Share context, timelines, or links."
+              class="w-full rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" id="contact-submit" class="btn btn-primary">
+              Send Message
+            </button>
+            <a href={`mailto:${IDENTITY.email}`} class="btn btn-ghost">
+              Use mailto:{IDENTITY.email}
+            </a>
+          </div>
+
+          <div
+            id="contact-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+            class="border border-[var(--border)] bg-[var(--bg-alt)] p-4 font-mono text-xs text-[var(--ink)]"
+          ></div>
+        </form>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="border border-[var(--border)] bg-[var(--bg)] p-6">
+          <p class="eyebrow m-0 mb-3">Direct Channels</p>
+          <dl class="m-0 space-y-4 font-mono text-xs">
+            <div>
+              <dt class="text-[var(--ink-muted)]">EMAIL</dt>
+              <dd class="m-0 mt-1 flex flex-wrap items-center gap-2">
+                <a href={`mailto:${IDENTITY.email}`} class="link-accent">
+                  {IDENTITY.email}
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost !min-h-7 !px-2.5 !py-1 !text-[11px]"
+                  data-copy-text={IDENTITY.email}
+                  data-copy-label="Copy"
+                >
+                  Copy
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--ink-muted)]">GITHUB</dt>
+              <dd class="m-0 mt-1">
+                <a
+                  href={IDENTITY.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-accent"
+                >
+                  github.com/{IDENTITY.handle}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--ink-muted)]">X / TWITTER</dt>
+              <dd class="m-0 mt-1">
+                <a
+                  href={IDENTITY.xUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-accent"
+                >
+                  {IDENTITY.xHandle}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--ink-muted)]">AFFILIATION</dt>
+              <dd class="m-0 mt-1 font-sans text-sm text-[var(--ink-2)]">
+                {IDENTITY.affiliation}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var submitBtn = document.getElementById('contact-submit');
+    var feedback = document.getElementById('contact-feedback');
+    if (!form || !submitBtn || !feedback) return;
+
+    function showFeedback(message, isSuccess, mailtoUrl) {
+      feedback.hidden = false;
+      feedback.style.borderColor = isSuccess ? 'var(--status-pass)' : 'var(--border)';
+      feedback.textContent = message;
+      if (mailtoUrl) {
+        var sep = document.createTextNode(' ');
+        var link = document.createElement('a');
+        link.href = mailtoUrl;
+        link.className = 'link-accent';
+        link.textContent = 'Open in email client';
+        feedback.appendChild(sep);
+        feedback.appendChild(link);
+      }
+    }
+
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var data = new FormData(form);
+      var payload = {
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        subject: String(data.get('subject') || '').trim(),
+        message: String(data.get('message') || '').trim(),
+        company: String(data.get('company') || '').trim(),
+      };
+
+      if (payload.name.length < 2 || !payload.email.includes('@') || payload.message.length < 10) {
+        showFeedback('Please provide your name, a valid email address, and a message of at least 10 characters.', false);
+        return;
+      }
+
+      var mailtoHref =
+        'mailto:mohamed@salahi.dev?subject=' +
+        encodeURIComponent(payload.subject || 'Inquiry from salahi.dev') +
+        '&body=' +
+        encodeURIComponent('From: ' + payload.name + ' <' + payload.email + '>\n\n' + payload.message);
+
+      submitBtn.setAttribute('disabled', 'true');
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        var res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        var json = await res.json().catch(function () {
+          return { ok: false };
+        });
+        if (res.ok && json.ok) {
+          form.reset();
+          showFeedback('Message sent. Thank you for reaching out.', true);
+        } else {
+          var errMsg =
+            (json && json.error) ||
+            'Direct API dispatch is unavailable in this environment.';
+          showFeedback(errMsg + ' You can email mohamed@salahi.dev directly:', false, mailtoHref);
+        }
+      } catch (_err) {
+        showFeedback('Unable to reach /api/contact. You can email mohamed@salahi.dev directly:', false, mailtoHref);
+      } finally {
+        submitBtn.removeAttribute('disabled');
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+  })();
+</script>

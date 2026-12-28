@@ -1,0 +1,155 @@
+---
+import { IDENTITY } from '../data/receipts';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { label: 'Systems', href: '/systems' },
+  { label: 'Research', href: '/research' },
+  { label: 'Open Source', href: '/#open-source' },
+  { label: 'Writing', href: '/writing' },
+  { label: 'CV', href: '/cv' },
+];
+
+function isActive(href: string, path: string): boolean {
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header sticky top-0 z-40 h-12 border-b border-[var(--border)] bg-[var(--bg)]">
+  <div class="mx-auto flex h-full max-w-[1120px] items-stretch justify-between lg:border-x lg:border-[var(--border)]">
+    <a
+      href="/"
+      class="flex items-center border-r border-[var(--border)] px-4 font-mono text-xs font-medium tracking-[0.08em] text-[var(--ink)] no-underline hover:bg-[var(--bg-alt)] md:px-6"
+    >
+      {IDENTITY.monogram}
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-stretch md:flex">
+      {navLinks.map((item) => {
+        const active = isActive(item.href, currentPath);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'flex items-center border-l border-[var(--border)] px-4 font-mono text-[11.5px] uppercase tracking-[0.05em] no-underline transition-colors duration-150',
+              active
+                ? 'bg-[var(--bg-alt)] text-[var(--accent)]'
+                : 'text-[var(--ink-2)] hover:bg-[var(--bg-alt)] hover:text-[var(--ink)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <button
+        type="button"
+        id="theme-toggle"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+        class="flex cursor-pointer items-center gap-2 border-l border-[var(--border)] bg-transparent px-4 font-mono text-[11.5px] uppercase tracking-[0.05em] text-[var(--ink-2)] hover:bg-[var(--bg-alt)] hover:text-[var(--ink)]"
+      >
+        <svg
+          class="theme-icon-sun h-3.5 w-3.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <circle cx="8" cy="8" r="3" />
+          <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" />
+        </svg>
+        <svg
+          class="theme-icon-moon hidden h-3.5 w-3.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8a5.5 5.5 0 1 0 6.8 6.8Z" />
+        </svg>
+        <span data-theme-label>Dark</span>
+      </button>
+    </nav>
+
+    <div class="flex items-stretch md:hidden">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+        class="flex cursor-pointer items-center border-l border-[var(--border)] bg-transparent px-3.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-2)]"
+      >
+        <span data-theme-label>Dark</span>
+      </button>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="flex cursor-pointer items-center gap-2 border-l border-[var(--border)] bg-transparent px-3.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink)]"
+      >
+        <span>Menu</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M2 4.5H14M2 8H14M2 11.5H14" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-b border-[var(--border)] bg-[var(--bg)] md:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col">
+      {navLinks.map((item) => {
+        const active = isActive(item.href, currentPath);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'border-t border-[var(--border)] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.05em] no-underline',
+              active ? 'bg-[var(--bg-alt)] text-[var(--accent)]' : 'text-[var(--ink)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <a
+        href="/contact"
+        class="border-t border-[var(--border)] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.05em] text-[var(--ink)] no-underline"
+      >
+        Contact
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  :global(:root[data-theme="dark"]) .theme-icon-sun {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .theme-icon-moon {
+    display: block;
+  }
+</style>

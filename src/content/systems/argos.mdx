@@ -1,0 +1,54 @@
+---
+title: Argos Security
+slugId: argos
+subtitle: Cross-language backend security middleware suite spanning 9 client SDKs with registry-verified packages
+category: Security Infrastructure
+order: 3
+updated: "2026-12-27"
+summary: Cross-language backend security middleware suite spanning 9 client SDKs (Go, TypeScript/Node, Python, Ruby, Rust, PHP, Elixir, Java, C#) with verified package registry installs and automated test suites.
+readingTime: 5 min read
+---
+
+import { ARGOS_SDKS } from '../../data/receipts';
+import { renderArgosArchitectureSvg } from '../../lib/charts';
+
+## Overview
+
+Argos Security is a cross-language backend security middleware suite engineered to enforce a uniform request-inspection boundary across polyglot backend services. Rather than forcing every service behind a separate proxy sidecar, Argos ships idiomatic, in-process middleware SDKs for nine server ecosystems with consistent configuration semantics and automated test coverage.
+
+## Architecture
+
+Each language SDK binds into the host framework's native middleware pipeline (for example `net/http` in Go, Tower/Axum in Rust, Rack in Ruby, or ASGI/WSGI in Python) while sharing a common policy evaluation contract, fail-safe error posture, and telemetry schema.
+
+<div class="my-6" set:html={renderArgosArchitectureSvg(false)} />
+
+## Benchmarks
+
+Every SDK is packaged for its native ecosystem registry and verified through automated CI suites (including hardening updates such as `Argos-Security/argos-ruby#7`). The table below summarizes the nine supported runtimes and middleware integration targets.
+
+<div class="data-table-wrap my-6">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">SDK Language</th>
+        <th scope="col">Framework &amp; Middleware Targets</th>
+        <th scope="col">Distribution</th>
+      </tr>
+    </thead>
+    <tbody>
+      {ARGOS_SDKS.map((sdk) => (
+        <tr>
+          <td class="font-medium">{sdk.language}</td>
+          <td class="font-mono text-xs text-[var(--ink-2)]">{sdk.runtime}</td>
+          <td><span class="status-tag status-pass">VERIFIED</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+## Artifacts
+
+- Product site: [argossecops.com](https://argossecops.com)
+- GitHub organization: [github.com/Argos-Security](https://github.com/Argos-Security)
+- Architecture matrix SVG: [argos-architecture.svg](/data/argos-architecture.svg)

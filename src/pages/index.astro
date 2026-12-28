@@ -1,0 +1,224 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SystemCard from '../components/SystemCard.astro';
+import ResearchRow from '../components/ResearchRow.astro';
+import UpstreamLedger from '../components/UpstreamLedger.astro';
+import {
+  IDENTITY,
+  RESEARCH_PAPERS,
+  SYSTEMS,
+  getPrCounts,
+} from '../data/receipts';
+
+const featuredSystems = SYSTEMS.filter((s) => s.featured);
+const posts = (await getCollection('writing')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+const prCounts = getPrCounts();
+---
+
+<BaseLayout title={IDENTITY.name} description={IDENTITY.shortBio}>
+  <!-- 00 / HERO -->
+  <section class="band">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+      <p class="eyebrow m-0">00 / AI Systems &amp; GPU Infrastructure</p>
+      <p class="m-0 font-mono text-[11.5px] text-[var(--ink-muted)]">
+        {IDENTITY.affiliation}
+      </p>
+    </div>
+
+    <h1 class="display-h1 max-w-[20ch]">
+      {IDENTITY.name}
+    </h1>
+
+    <p class="prose-measure mt-6 text-[17px] leading-[1.58] text-[var(--ink-2)]">
+      {IDENTITY.shortBio}
+    </p>
+    <p class="prose-measure mt-2 font-mono text-xs text-[var(--ink-muted)]">
+      Focus: {IDENTITY.focus}.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-2.5">
+      <a href="/cv.pdf" class="btn btn-primary">Download CV (PDF)</a>
+      <a
+        href={IDENTITY.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost"
+      >
+        GitHub / {IDENTITY.handle}
+      </a>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        data-copy-text={IDENTITY.email}
+        data-copy-label={IDENTITY.email}
+        data-email-copy
+      >
+        {IDENTITY.email}
+      </button>
+    </div>
+
+    <div class="mt-10 grid grid-cols-2 border border-[var(--border)] bg-[var(--bg-alt)] sm:grid-cols-4">
+      <div class="border-b border-r border-[var(--border)] p-4 sm:border-b-0">
+        <div class="font-mono text-lg font-medium text-[var(--ink)] tabular">43/43</div>
+        <div class="mt-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+          SIFR CUDA kernels pass
+        </div>
+      </div>
+      <div class="border-b border-[var(--border)] p-4 sm:border-b-0 sm:border-r">
+        <div class="font-mono text-lg font-medium text-[var(--ink)] tabular">0.72 ms</div>
+        <div class="mt-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+          Phantom Vulkan CPU frame
+        </div>
+      </div>
+      <div class="border-r border-[var(--border)] p-4">
+        <div class="font-mono text-lg font-medium text-[var(--ink)] tabular">28M+</div>
+        <div class="mt-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+          SOSD queries, 0 failures
+        </div>
+      </div>
+      <div class="p-4">
+        <div class="font-mono text-lg font-medium text-[var(--ink)] tabular">
+          {prCounts.merged} Merged / {prCounts.open} Open
+        </div>
+        <div class="mt-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+          Upstream OSS PRs
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / SELECTED SYSTEMS -->
+  <section id="systems" class="band band-alt">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow m-0 mb-2">01 / Selected Systems</p>
+        <h2 class="section-h2">Flagship Engineering Artifacts</h2>
+      </div>
+      <a
+        href="/systems"
+        class="font-mono text-xs text-[var(--ink)] no-underline hover:text-[var(--accent)]"
+      >
+        View all {SYSTEMS.length} systems -&gt;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
+      {featuredSystems.map((system) => (
+        <SystemCard system={system} />
+      ))}
+    </div>
+  </section>
+
+  <!-- 02 / RESEARCH & PREPRINTS -->
+  <section id="research" class="band">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow m-0 mb-2">02 / Research &amp; Preprints</p>
+        <h2 class="section-h2">Solo-Authored Empirical Monographs</h2>
+      </div>
+      <a
+        href="/research"
+        class="font-mono text-xs text-[var(--ink)] no-underline hover:text-[var(--accent)]"
+      >
+        Full research &amp; SOSD charts -&gt;
+      </a>
+    </div>
+
+    <div class="border-t border-[var(--border)] pt-8">
+      {RESEARCH_PAPERS.map((paper) => (
+        <ResearchRow paper={paper} />
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 / UPSTREAM OPEN SOURCE -->
+  <section id="open-source" class="band band-alt">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow m-0 mb-2">03 / Upstream Open Source</p>
+        <h2 class="section-h2">Verified Pull Request Ledger</h2>
+      </div>
+      <a
+        href={IDENTITY.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-xs text-[var(--ink)] no-underline hover:text-[var(--accent)]"
+      >
+        github.com/{IDENTITY.handle} -&gt;
+      </a>
+    </div>
+
+    <UpstreamLedger />
+  </section>
+
+  <!-- 04 / WRITING -->
+  <section id="writing" class="band">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow m-0 mb-2">04 / Writing</p>
+        <h2 class="section-h2">Technical Notes &amp; Deep Dives</h2>
+      </div>
+      <a
+        href="/writing"
+        class="font-mono text-xs text-[var(--ink)] no-underline hover:text-[var(--accent)]"
+      >
+        All essays &amp; RSS -&gt;
+      </a>
+    </div>
+
+    <div class="border border-[var(--border)] bg-[var(--bg)]">
+      <div class="hidden grid-cols-[110px_170px_minmax(0,1fr)_96px] border-b border-[var(--border)] bg-[var(--bg-alt)] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)] md:grid">
+        <span>Date</span>
+        <span>Tag</span>
+        <span>Title</span>
+        <span class="text-right">Read Time</span>
+      </div>
+      {posts.map((post) => (
+        <a
+          href={`/writing/${post.slug}`}
+          class="group block border-b border-[var(--border)] px-4 py-4 no-underline last:border-b-0 hover:bg-[var(--bg-alt)] md:grid md:grid-cols-[110px_170px_minmax(0,1fr)_96px] md:items-baseline md:gap-4"
+        >
+          <div class="mb-1.5 flex items-center justify-between gap-2 md:mb-0 md:contents">
+            <span class="font-mono text-xs text-[var(--ink-muted)] tabular">
+              {post.data.date}
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-2)]">
+              {post.data.tag}
+            </span>
+          </div>
+          <div class="min-w-0">
+            <div class="font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
+              {post.data.title}
+            </div>
+            <p class="m-0 mt-1 text-xs leading-[1.5] text-[var(--ink-muted)]">
+              {post.data.description}
+            </p>
+          </div>
+          <div class="mt-2 font-mono text-xs text-[var(--ink-muted)] tabular md:mt-0 md:text-right">
+            {post.data.readingTime}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 05 / CONTACT CALLOUT -->
+  <section class="band band-tight">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow m-0 mb-2">05 / Contact &amp; Collaboration</p>
+        <h2 class="section-h2">Inference Systems, Kernels, &amp; Research Inquiries</h2>
+        <p class="prose-measure mt-3 text-[15px] text-[var(--ink-2)]">
+          Available for research engineering roles, CUDA/Triton kernel consulting, and arXiv endorsement correspondence.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-2.5">
+        <a href="/contact" class="btn btn-primary">Open Contact Form</a>
+        <a href="/cv" class="btn btn-ghost">View HTML CV</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

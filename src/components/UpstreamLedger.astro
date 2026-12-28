@@ -1,0 +1,145 @@
+---
+import { UPSTREAM_PRS, getPrCounts } from '../data/receipts';
+
+const counts = getPrCounts();
+---
+
+<div data-pr-ledger>
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+    <div role="group" aria-label="Filter pull requests by status" class="inline-flex border border-[var(--border)] bg-[var(--bg)]">
+      <button
+        type="button"
+        data-pr-filter="ALL"
+        aria-pressed="true"
+        class="pr-filter-btn is-active cursor-pointer border-r border-[var(--border)] px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.05em] tabular"
+      >
+        All ({counts.all})
+      </button>
+      <button
+        type="button"
+        data-pr-filter="MERGED"
+        aria-pressed="false"
+        class="pr-filter-btn cursor-pointer border-r border-[var(--border)] px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.05em] tabular"
+      >
+        Merged ({counts.merged})
+      </button>
+      <button
+        type="button"
+        data-pr-filter="OPEN"
+        aria-pressed="false"
+        class="pr-filter-btn cursor-pointer px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.05em] tabular"
+      >
+        Open ({counts.open})
+      </button>
+    </div>
+
+    <p class="m-0 font-mono text-[11.5px] text-[var(--ink-muted)] tabular" data-pr-count>
+      Showing {counts.all} of {counts.all} verified upstream pull requests
+    </p>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Pull Request</th>
+          <th scope="col">Status</th>
+          <th scope="col">Summary &amp; Verification Receipt</th>
+          <th scope="col">Area</th>
+          <th scope="col" class="num">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {UPSTREAM_PRS.map((pr) => (
+          <tr data-pr-row data-status={pr.status}>
+            <td class="whitespace-nowrap font-mono text-xs">
+              <a
+                href={pr.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-accent font-medium"
+              >
+                {pr.id}
+              </a>
+            </td>
+            <td class="whitespace-nowrap">
+              <span class:list={['status-tag', pr.status === 'MERGED' ? 'status-pass' : 'status-open']}>
+                {pr.status}
+              </span>
+            </td>
+            <td>
+              <div class="font-medium text-[var(--ink)]">{pr.title}</div>
+              <div class="mt-0.5 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+                {pr.receipt}
+              </div>
+            </td>
+            <td class="whitespace-nowrap font-mono text-[11.5px] text-[var(--ink-2)]">
+              {pr.area}
+            </td>
+            <td class="num text-xs text-[var(--ink-muted)]">{pr.date}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .pr-filter-btn {
+    background-color: transparent;
+    color: var(--ink-2);
+    transition: var(--transition-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pr-filter-btn:hover {
+      background-color: var(--bg-alt);
+      color: var(--ink);
+    }
+  }
+
+  .pr-filter-btn.is-active {
+    background-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  :global(:root[data-theme="dark"]) .pr-filter-btn.is-active {
+    color: #0E0E0E;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-pr-ledger]').forEach(function (ledger) {
+      var buttons = ledger.querySelectorAll('[data-pr-filter]');
+      var rows = ledger.querySelectorAll('[data-pr-row]');
+      var countEl = ledger.querySelector('[data-pr-count]');
+      var total = rows.length;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-pr-filter') || 'ALL';
+          var visible = 0;
+
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          rows.forEach(function (row) {
+            var status = row.getAttribute('data-status');
+            var show = filter === 'ALL' || status === filter;
+            row.hidden = !show;
+            if (show) visible += 1;
+          });
+
+          if (countEl) {
+            countEl.textContent =
+              'Showing ' + visible + ' of ' + total + ' verified upstream pull requests';
+          }
+        });
+      });
+    });
+  })();
+</script>

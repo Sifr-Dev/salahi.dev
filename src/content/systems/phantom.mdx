@@ -1,0 +1,50 @@
+---
+title: Phantom
+slugId: phantom
+subtitle: GPU-native Wayland GUI toolkit written from scratch in Zig 0.17.1 with zero runtime dependencies beyond libc and libm
+category: Bare-Metal Graphics
+order: 2
+updated: "2026-12-27"
+summary: GPU-native Wayland GUI toolkit written from scratch in Zig 0.17.1 (23,616 LOC, 208/208 tests passing) with zero runtime dependencies beyond libc and libm.
+readingTime: 6 min read
+---
+
+import PhantomBenchmarks from '../../components/PhantomBenchmarks.astro';
+
+## Overview
+
+Phantom (`v0.3.0-rc.2`) is a retained-mode, GPU-native Wayland GUI toolkit written from scratch in Zig `0.17.1`. The entire toolkit spans `23,616` lines of code with `208/208` unit and integration tests passing, linking only against `libc` and `libm` at runtime.
+
+Instead of wrapping desktop widget stacks or bundling browser engines, Phantom talks directly to the Wayland compositor wire protocol and renders through true Vulkan WSI, with an automatic `wl_shm` CPU rasterization fallback for constrained or headless environments.
+
+## Architecture
+
+The rendering stack separates layout solving, damage tracking, and frame submission into flat, cache-friendly arenas:
+
+1. **Wayland Wire Client:** Hand-written protocol marshaling for `xdg_shell`, input seats, frame callbacks, and buffer synchronization without `libwayland-client` wrapper overhead.
+2. **Vulkan WSI Backend:** Direct swapchain management and batched instanced primitive submission, keeping CPU frame preparation at `0.72 ms/frame` and GPU p50 execution at `45.8 us`.
+3. **wl_shm Software Fallback:** Deterministic CPU rasterizer that reaches `32.3 ms` spawn-to-first-frame at `10.1 MB` peak RSS.
+
+```zig
+pub const FrameStats = struct {
+    cpu_prepare_ns: u64,
+    gpu_p50_us: f64,
+    peak_rss_bytes: usize,
+
+    pub fn cpuFrameMs(self: FrameStats) f64 {
+        return @as(f64, @floatFromInt(self.cpu_prepare_ns)) / 1_000_000.0;
+    }
+};
+```
+
+## Benchmarks
+
+Measured on the same benchmark harness against Qt6 and GTK4, Phantom reduces CPU frame preparation time by `7.49x` relative to Qt6 (`0.72 ms` vs `5.39 ms`) and `40.42x` relative to GTK4 (`0.72 ms` vs `29.10 ms`). Peak resident memory under `wl_shm` drops to `10.1 MB` compared to `61.1 MB` (Qt6) and `383.0 MB` (GTK4).
+
+<PhantomBenchmarks />
+
+## Artifacts
+
+- Source repository (`v0.3.0-rc.2`): [github.com/Sifr-Dev/Phantom](https://github.com/Sifr-Dev/Phantom)
+- Benchmark table CSV: [phantom-benchmarks.csv](/data/phantom-benchmarks.csv)
+- Comparison chart SVG: [phantom-benchmarks.svg](/data/phantom-benchmarks.svg)

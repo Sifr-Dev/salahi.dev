@@ -1,0 +1,162 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { IDENTITY } from '../data/receipts';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = IDENTITY.shortBio,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle =
+  title === IDENTITY.name ? `${IDENTITY.name} | AI Systems & GPU Infrastructure` : `${title} | ${IDENTITY.name}`;
+const canonicalUrl = new URL(canonicalPath, IDENTITY.domain).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={IDENTITY.name} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${IDENTITY.name} Writing`} href="/rss.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={IDENTITY.monogram} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content={IDENTITY.xHandle} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('salahi-theme');
+          var theme = stored;
+          if (theme !== 'dark' && theme !== 'light') {
+            theme =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          }
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-[var(--accent)] focus:bg-[var(--bg)] focus:px-3 focus:py-2 focus:font-mono focus:text-xs"
+    >
+      Skip to content
+    </a>
+
+    <Header currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="page-frame">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var statusRegion = document.getElementById('sr-status');
+
+        function announce(msg) {
+          if (!statusRegion) return;
+          statusRegion.textContent = '';
+          requestAnimationFrame(function () {
+            statusRegion.textContent = msg;
+          });
+        }
+
+        function syncThemeLabels() {
+          var isDark = root.dataset.theme === 'dark';
+          var labels = document.querySelectorAll('[data-theme-label]');
+          labels.forEach(function (el) {
+            el.textContent = isDark ? 'Light' : 'Dark';
+          });
+        }
+
+        syncThemeLabels();
+
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try {
+              localStorage.setItem('salahi-theme', next);
+            } catch (e) {}
+            syncThemeLabels();
+            announce('Theme switched to ' + next + ' mode');
+          });
+        });
+
+        var menuBtn = document.getElementById('mobile-menu-toggle');
+        var drawer = document.getElementById('mobile-nav-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var open = !drawer.hidden;
+            drawer.hidden = open;
+            menuBtn.setAttribute('aria-expanded', String(!open));
+          });
+          document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && !drawer.hidden) {
+              drawer.hidden = true;
+              menuBtn.setAttribute('aria-expanded', 'false');
+              menuBtn.focus();
+            }
+          });
+        }
+
+        document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var value = btn.getAttribute('data-copy-text') || '';
+            var originalLabel = btn.getAttribute('data-copy-label') || btn.textContent || 'Copy';
+            var done = function () {
+              btn.textContent = 'Copied';
+              btn.setAttribute('data-copied', 'true');
+              announce('Copied to clipboard');
+              window.setTimeout(function () {
+                btn.textContent = originalLabel;
+                btn.removeAttribute('data-copied');
+              }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(value).then(done).catch(done);
+            } else {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

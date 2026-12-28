@@ -1,0 +1,108 @@
+---
+import { IDENTITY } from '../data/receipts';
+---
+
+<footer class="site-footer border-t border-[var(--border)] bg-[var(--bg-alt)]">
+  <div class="mx-auto max-w-[1120px] lg:border-x lg:border-[var(--border)]">
+    <div class="grid grid-cols-1 border-b border-[var(--border)] md:grid-cols-3">
+      <div class="border-b border-[var(--border)] px-5 py-8 md:border-b-0 md:border-r md:px-8">
+        <p class="eyebrow mb-4">01 / Index</p>
+        <ul class="m-0 list-none space-y-2 p-0 font-mono text-xs text-[var(--ink-2)]">
+          <li><a href="/" class="no-underline hover:text-[var(--accent)]">Home</a></li>
+          <li><a href="/systems" class="no-underline hover:text-[var(--accent)]">Systems</a></li>
+          <li><a href="/research" class="no-underline hover:text-[var(--accent)]">Research</a></li>
+          <li><a href="/writing" class="no-underline hover:text-[var(--accent)]">Writing</a></li>
+          <li><a href="/cv" class="no-underline hover:text-[var(--accent)]">CV / Resume</a></li>
+          <li><a href="/rss.xml" class="no-underline hover:text-[var(--accent)]">RSS Feed</a></li>
+        </ul>
+      </div>
+
+      <div class="border-b border-[var(--border)] px-5 py-8 md:border-b-0 md:border-r md:px-8">
+        <p class="eyebrow mb-4">02 / Profiles</p>
+        <ul class="m-0 list-none space-y-2 p-0 font-mono text-xs text-[var(--ink-2)]">
+          <li>
+            <a
+              href={IDENTITY.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-[var(--accent)]"
+            >
+              GitHub / {IDENTITY.handle}
+            </a>
+          </li>
+          <li>
+            <a
+              href={IDENTITY.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-[var(--accent)]"
+            >
+              X / {IDENTITY.xHandle}
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://huggingface.co/Sifr-Dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-[var(--accent)]"
+            >
+              Hugging Face / Sifr-Dev
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.5281/zenodo.25629950"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-[var(--accent)]"
+            >
+              Zenodo / Ternary Collapse
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.5281/zenodo.25631824"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline hover:text-[var(--accent)]"
+            >
+              Zenodo / EpsDelta
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="px-5 py-8 md:px-8">
+        <p class="eyebrow mb-4">03 / Direct</p>
+        <p class="m-0 mb-3 text-sm text-[var(--ink-2)]">
+          {IDENTITY.affiliation}
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href={`mailto:${IDENTITY.email}`}
+            class="font-mono text-xs text-[var(--ink)] underline decoration-[var(--border)] hover:text-[var(--accent)]"
+          >
+            {IDENTITY.email}
+          </a>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="/contact" class="btn btn-primary">Send a Message</a>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            data-copy-text={IDENTITY.email}
+            data-copy-label="Copy Email"
+          >
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-2 px-5 py-4 font-mono text-[11px] text-[var(--ink-muted)] sm:flex-row sm:items-center md:px-8">
+      <span>{IDENTITY.name} ({IDENTITY.monogram})</span>
+      <span>Static monograph. Zero tracking. Receipt-verified data ledger.</span>
+    </div>
+  </div>
+</footer>

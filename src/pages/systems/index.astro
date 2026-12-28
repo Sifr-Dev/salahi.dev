@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SystemCard from '../../components/SystemCard.astro';
+import { IDENTITY, SYSTEMS } from '../../data/receipts';
+---
+
+<BaseLayout
+  title="Systems"
+  description="Engineered systems by Mohamed Abdullah Salahi: SIFR-ENGINE, Phantom, Argos Security, Axion, and Cairn."
+>
+  <section class="band band-tight">
+    <p class="eyebrow m-0 mb-3">01 / Systems Archive</p>
+    <h1 class="display-h1">Engineered Systems</h1>
+    <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
+      Production-grade inference engines, bare-metal graphics toolkits, security middleware, and cryptographic provenance systems built from first principles with verifiable receipts.
+    </p>
+  </section>
+
+  <section class="band band-alt">
+    <div class="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
+      {SYSTEMS.map((system) => (
+        <SystemCard system={system} />
+      ))}
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--border)] bg-[var(--bg)] p-5">
+      <div>
+        <p class="eyebrow m-0">Full Repository Archive</p>
+        <p class="m-0 mt-1 text-sm text-[var(--ink-2)]">
+          Additional systems utilities, compiler prototypes, and benchmark harnesses are maintained publicly on GitHub.
+        </p>
+      </div>
+      <a
+        href={IDENTITY.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost"
+      >
+        Browse github.com/{IDENTITY.handle}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

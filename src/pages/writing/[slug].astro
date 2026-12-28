@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { IDENTITY } from '../../data/receipts';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('writing')).sort((a, b) =>
+    b.data.date.localeCompare(a.data.date),
+  );
+  return posts.map((post, idx) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prev: posts[idx + 1] ?? null,
+      next: posts[idx - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await post.render();
+const tocItems = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header class="band band-tight">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <a href="/writing" class="eyebrow no-underline hover:text-[var(--accent)]">
+          &lt;- 04 / Writing / {post.data.tag}
+        </a>
+        <span class="font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+          {post.data.date} | {post.data.readingTime}
+        </span>
+      </div>
+
+      <h1 class="display-h1 max-w-[24ch]">{post.data.title}</h1>
+      <p class="prose-measure mt-5 text-[17px] leading-[1.58] text-[var(--ink-2)]">
+        {post.data.description}
+      </p>
+      <p class="mt-4 font-mono text-xs text-[var(--ink-muted)]">
+        Author: {IDENTITY.name}
+      </p>
+    </header>
+
+    <section class="band">
+      <div class="doc-grid">
+        <aside class="toc-rail" aria-label="Essay sections">
+          <p class="eyebrow m-0 mb-3">Contents</p>
+          <nav class="flex flex-col border-l border-[var(--border)]">
+            {tocItems.map((h) => (
+              <a
+                href={`#${h.slug}`}
+                class="border-l-2 border-transparent py-1.5 pl-3 font-mono text-xs text-[var(--ink-2)] no-underline hover:border-[var(--accent)] hover:text-[var(--ink)]"
+              >
+                {h.text}
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <div class="mdx-prose min-w-0 max-w-none">
+          <Content />
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <nav
+    aria-label="Essay pagination"
+    class="band band-alt band-tight"
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        {prev && (
+          <a
+            href={`/writing/${prev.slug}`}
+            class="block border border-[var(--border)] bg-[var(--bg)] p-4 no-underline hover:border-[var(--ink)]"
+          >
+            <div class="eyebrow">Previous Essay</div>
+            <div class="mt-1 font-medium text-[var(--ink)]">{prev.data.title}</div>
+          </a>
+        )}
+      </div>
+      <div>
+        {next && (
+          <a
+            href={`/writing/${next.slug}`}
+            class="block border border-[var(--border)] bg-[var(--bg)] p-4 text-left no-underline hover:border-[var(--ink)] sm:text-right"
+          >
+            <div class="eyebrow">Next Essay</div>
+            <div class="mt-1 font-medium text-[var(--ink)]">{next.data.title}</div>
+          </a>
+        )}
+      </div>
+    </div>
+  </nav>
+</BaseLayout>
