@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SystemCard from '../../components/SystemCard.astro';
-import { IDENTITY, PUBLISHED_PACKAGES, SYSTEMS } from '../../data/receipts';
+import {
+  ADDITIONAL_SYSTEMS,
+  IDENTITY,
+  PUBLISHED_PACKAGES,
+  SYSTEMS,
+} from '../../data/receipts';
 
 const personalPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Sifr-Dev');
 const argosPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Argos-Security');
@@ -9,13 +14,13 @@ const argosPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Argos-Securi
 
 <BaseLayout
   title="Systems"
-  description="Engineered systems and published developer packages by Mohamed Abdullah Salahi across CUDA inference, Zig/Vulkan graphics, backend security middleware, and 7 public registries."
+  description="Engineered systems, infrastructure tooling, and 21 published developer packages by Mohamed Abdullah Salahi across CUDA inference, Zig/Vulkan graphics, Go/Kafka security, Rust no_std crypto, and Linux packaging."
 >
   <section class="band band-tight">
     <p class="eyebrow m-0 mb-3">01 / Systems Archive</p>
     <h1 class="display-h1">Engineered Systems</h1>
     <p class="prose-measure mt-5 text-[16px] text-[var(--ink-2)]">
-      Production-grade inference engines, bare-metal graphics toolkits, multi-language security middleware, cryptographic provenance registries, and {PUBLISHED_PACKAGES.length} live packages published across 7 public registries.
+      Production-grade inference engines, bare-metal graphics toolkits, Go/Kafka security infrastructure, post-quantum cryptography, Linux packaging tooling, and {PUBLISHED_PACKAGES.length} live packages published across 7 public registries.
     </p>
   </section>
 
@@ -30,11 +35,82 @@ const argosPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Argos-Securi
     </div>
   </section>
 
-  <!-- 02 / PUBLISHED PACKAGES -->
-  <section id="packages" class="band">
+  <!-- 02 / ADDITIONAL SYSTEMS & INFRASTRUCTURE -->
+  <section id="infrastructure" class="band">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="eyebrow m-0 mb-2">02 / Published Packages</p>
+        <p class="eyebrow m-0 mb-2">02 / Additional Systems &amp; Infrastructure</p>
+        <h2 class="section-h2">Linux, Go, Rust &amp; Security Systems</h2>
+        <p class="prose-measure mt-3 text-[15px] text-[var(--ink-2)]">
+          Verified standalone repositories spanning no_std Rust post-quantum cryptography, multi-distro Linux packaging, Go storage/messaging/Kubernetes operators, and guarded agent runtimes.
+        </p>
+      </div>
+      <span class="font-mono text-xs text-[var(--ink-muted)] tabular">
+        {ADDITIONAL_SYSTEMS.length} core repositories
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
+      {ADDITIONAL_SYSTEMS.map((item, idx) => (
+        <article
+          class:list={[
+            'flex flex-col justify-between bg-[var(--bg)] p-6',
+            ADDITIONAL_SYSTEMS.length % 2 === 1 &&
+              idx === ADDITIONAL_SYSTEMS.length - 1 &&
+              'md:col-span-2',
+          ]}
+        >
+          <div>
+            <div class="mb-3 flex items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+              <span class="eyebrow">{item.category}</span>
+              <span class="font-mono text-xs text-[var(--ink-muted)]">
+                {item.language}{item.badge ? ` | ${item.badge}` : ''}
+              </span>
+            </div>
+            <h3 class="text-lg font-medium tracking-[-0.015em] text-[var(--ink)]">
+              <a
+                href={item.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="no-underline hover:text-[var(--accent)]"
+              >
+                {item.name}
+              </a>
+            </h3>
+            <p class="mt-2 text-[15px] leading-[1.55] text-[var(--ink-2)]">
+              {item.summary}
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-3 font-mono text-xs">
+            <a
+              href={item.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-accent font-medium"
+            >
+              GitHub -&gt;
+            </a>
+            {item.packageUrl && (
+              <a
+                href={item.packageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--ink-muted)] no-underline hover:text-[var(--accent)]"
+              >
+                pkg.go.dev
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 / PUBLISHED PACKAGES -->
+  <section id="packages" class="band band-alt">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow m-0 mb-2">03 / Published Packages</p>
         <h2 class="section-h2">Live Packages Across 7 Public Registries</h2>
         <p class="prose-measure mt-3 text-[15px] text-[var(--ink-2)] tabular">
           {personalPackages.length} personal Sifr-Dev packages plus {argosPackages.length} published Argos Security SDKs verified live on npm, crates.io, pkg.go.dev, PyPI, RubyGems, Packagist, and pub.dev. (Argos Java and C# v1.1.0 are source-verified and tag-pending.)
@@ -90,7 +166,7 @@ const argosPackages = PUBLISHED_PACKAGES.filter((p) => p.scope === 'Argos-Securi
       </table>
     </div>
 
-    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--border)] bg-[var(--bg-alt)] p-5">
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--border)] bg-[var(--bg)] p-5">
       <div>
         <p class="eyebrow m-0">Full Repository Archive</p>
         <p class="m-0 mt-1 text-sm text-[var(--ink-2)]">

@@ -34,7 +34,7 @@ async function main() {
       headless: true,
       args: ['--no-sandbox', '--disable-gpu'],
     });
-    const page = await browser.newPage({ viewport: { width: 1200, height: 1600 } });
+    const page = await browser.newPage({ viewport: { width: 1024, height: 1448 } });
     await page.goto(`${BASE_URL}/cv`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.emulateMedia({ media: 'print' });
@@ -42,8 +42,8 @@ async function main() {
     await page.pdf({
       path: outPath,
       format: 'A4',
+      preferCSSPageSize: true,
       printBackground: true,
-      margin: { top: '12mm', right: '14mm', bottom: '12mm', left: '14mm' },
     });
     const stats = fs.statSync(outPath);
     console.log(`Generated ${outPath} (${(stats.size / 1024).toFixed(1)} kB)`);

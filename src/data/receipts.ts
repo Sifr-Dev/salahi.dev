@@ -58,6 +58,30 @@ export interface ArgosSdkRow {
   readonly packageUrl?: string;
 }
 
+export interface ExperienceEntry {
+  readonly company: string;
+  readonly role: string;
+  readonly period: string;
+  readonly websiteLabel: string;
+  readonly websiteUrl: string;
+  readonly orgLabel: string;
+  readonly orgUrl: string;
+  readonly highlights: readonly {
+    readonly heading: string;
+    readonly detail: string;
+  }[];
+}
+
+export interface AdditionalSystemEntry {
+  readonly name: string;
+  readonly language: string;
+  readonly category: string;
+  readonly summary: string;
+  readonly repoUrl: string;
+  readonly packageUrl?: string;
+  readonly badge?: string;
+}
+
 export interface PublishedPackageRow {
   readonly name: string;
   readonly version: string;
@@ -123,11 +147,120 @@ export const IDENTITY = {
   email: 'mohamed@salahi.dev',
   domain: 'https://salahi.dev',
   affiliation: 'Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt',
+  education:
+    'B.S. in Artificial Intelligence, Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt (Fall 2024 - Expected May 2028)',
+  metaTitle: 'Mohamed Abdullah Salahi | Systems, AI Infrastructure & Developer Tooling',
+  metaDescription:
+    'Mohamed Abdullah Salahi: CUDA/MXFP4 inference engines, native Zig/Vulkan toolkits, Go/Kafka security infrastructure, 9 multi-language SDKs, and 21 live packages across 7 registries.',
   focus:
-    'GPU kernels, low-bit LLM inference engines, native Zig/Vulkan toolkits, multi-language backend security middleware, and published developer packages',
+    'GPU kernels, low-bit LLM inference engines, native Zig/Vulkan toolkits, Go/Kafka security infrastructure, multi-language SDKs, and published developer packages',
   shortBio:
-    'Systems engineer and independent ML researcher building CUDA/MXFP4 inference engines, native Zig/Vulkan toolkits, multi-language security middleware, and 21 live packages across 7 public registries.',
+    'Systems engineer and independent ML researcher building CUDA/MXFP4 inference engines, native Zig/Vulkan toolkits, Go/Kafka security middleware across 9 SDKs, and 21 live packages across 7 public registries.',
 } as const;
+
+export const EXPERIENCE: readonly ExperienceEntry[] = [
+  {
+    company: 'Argos Security',
+    role: 'Co-founder, CPO & Head Engineer',
+    period: 'Feb 2026 - Present',
+    websiteLabel: 'argossecops.com',
+    websiteUrl: 'https://argossecops.com',
+    orgLabel: 'github.com/Argos-Security',
+    orgUrl: 'https://github.com/Argos-Security',
+    highlights: [
+      {
+        heading: 'Backend & Distributed Architecture',
+        detail:
+          'Engineered the backend security middleware / WAF platform on Go microservices running on Kafka, enforcing sync/async ALLOW/BLOCK verdicts, strict v2 ingestion contracts, bounded TTL blocklist caches, advisory OpenAPI validation, retry/backoff, and circuit breakers.',
+      },
+      {
+        heading: 'SDKs & CLI Integrations',
+        detail:
+          'Conceived, designed, built, and actively maintain 9 client SDKs (Go, TypeScript/JS, Python, Ruby, Rust, PHP, Dart live across public registries; Java and C# source-verified and tag-pending) plus CLI integrations and frictionless multi-framework onboarding.',
+      },
+      {
+        heading: 'Testing & CI/CD',
+        detail:
+          'Built end-to-end software testing, deployment testing, and hermetic CI/CD pipelines across the SDK and service matrix.',
+      },
+      {
+        heading: 'Product, Brand & Dashboard',
+        detail:
+          'Designed the entire front-facing brand identity and control dashboard.',
+      },
+    ],
+  },
+] as const;
+
+export const ADDITIONAL_SYSTEMS: readonly AdditionalSystemEntry[] = [
+  {
+    name: 'Aether',
+    language: 'Rust (no_std)',
+    category: 'Post-Quantum Cryptography',
+    summary:
+      'Zero-external-crate no_std Rust P2P prototype implementing ML-KEM-1024 and ML-DSA-87 (passing selected official NIST ACVP vectors), SHA3/SHAKE, capability access control, content-addressed storage, and UDP transport.',
+    repoUrl: 'https://github.com/Sifr-Dev/Aether',
+    badge: 'NIST ACVP',
+  },
+  {
+    name: 'pkgforge',
+    language: 'Python',
+    category: 'Linux Packaging',
+    summary:
+      'Generates native Linux package recipes for 10 distributions from one JSON manifest and ships a pure-Python .deb reader, builder, and linter.',
+    repoUrl: 'https://github.com/Sifr-Dev/pkgforge',
+    badge: '10 distros',
+  },
+  {
+    name: 'Lithos',
+    language: 'Go',
+    category: 'Storage Engine',
+    summary:
+      'BSON document database with a CRC-checked write-ahead log, in-memory ordered indexes, query plans, aggregation pipeline, and MongoDB OP_MSG wire server.',
+    repoUrl: 'https://github.com/Sifr-Dev/Lithos',
+    packageUrl: 'https://pkg.go.dev/github.com/Sifr-Dev/Lithos',
+    badge: 'v0.2.1',
+  },
+  {
+    name: 'Flux',
+    language: 'Go',
+    category: 'Event Streaming',
+    summary:
+      'Single-node event streaming broker speaking a subset of the Kafka wire protocol, with crash-safe segmented log, long-polling fetches, and classic consumer groups.',
+    repoUrl: 'https://github.com/Sifr-Dev/Flux',
+    packageUrl: 'https://pkg.go.dev/github.com/Sifr-Dev/Flux',
+    badge: 'v1.0.0',
+  },
+  {
+    name: 'Gravity',
+    language: 'Go',
+    category: 'Kubernetes Operator',
+    summary:
+      'Kubernetes operator for gated canary rollouts that reads Prometheus error rate and p99 latency before each promotion and rolls back automatically when a gate fails.',
+    repoUrl: 'https://github.com/Sifr-Dev/Gravity',
+    packageUrl: 'https://pkg.go.dev/github.com/Sifr-Dev/Gravity',
+    badge: 'v0.2.0',
+  },
+  {
+    name: 'redwire',
+    language: 'Go',
+    category: 'Key-Value Server',
+    summary:
+      'Bounded RESP2 key-value server with nine commands, hard memory and key limits, and a checksummed snapshot written before every acknowledged mutation.',
+    repoUrl: 'https://github.com/Sifr-Dev/redwire',
+    packageUrl: 'https://pkg.go.dev/github.com/Sifr-Dev/redwire',
+    badge: 'v0.1.1',
+  },
+  {
+    name: 'Vates',
+    language: 'Python',
+    category: 'Agent Runtime',
+    summary:
+      'Replayable, guarded LLM agent runtime in Python with checkpoints, budgets, fail-closed tool policy, and a red-team attack suite.',
+    repoUrl: 'https://github.com/Sifr-Dev/Vates',
+    badge: 'Fail-closed',
+  },
+] as const;
 
 export const SIFR_GATE_TABLE: readonly SifrGateRow[] = [
   {
@@ -606,23 +739,23 @@ export const SYSTEMS: readonly SystemEntry[] = [
     slug: 'argos',
     index: '03',
     name: 'Argos Security',
-    subtitle: 'Cross-Language Backend Security Middleware Suite',
+    subtitle: 'Go/Kafka WAF & Security Middleware Platform + 9 Client SDKs',
     category: 'Security Infrastructure',
-    stack: ['9 Client SDKs', '7 Live Registries', 'Automated CI Suite'],
+    stack: ['Go / Kafka', '9 Client SDKs', 'CLI & Dashboard'],
     featured: true,
     headlineMetric: '9 Client SDKs',
-    headlineLabel: 'Go, TS/JS, Python, Ruby, Rust, PHP, Dart (live) + Java, C#',
+    headlineLabel: 'Go/Kafka WAF backend | 7 live registries | CLI, CI/CD & dashboard',
     summary:
-      'Cross-language backend security middleware suite spanning 9 client SDKs (Go, TypeScript/JS, Python, Ruby, Rust, PHP, Dart, Java, C#), with 7 live packages published across public registries and an integration test harness.',
+      'Co-founder, CPO & Head Engineer. Go/Kafka microservices security middleware / WAF platform with sync/async ALLOW/BLOCK verdicts, 9 client SDKs (7 live on public registries; Java and C# tag-pending), CLI integrations, hermetic CI/CD testing, and control dashboard.',
     links: [
       { label: 'Website', href: 'https://argossecops.com' },
       { label: 'GitHub Org', href: 'https://github.com/Argos-Security' },
     ],
     metrics: [
-      { label: 'Language SDKs', value: '9 runtimes', detail: 'Go, TS, Py, Ruby, Rust, PHP, Dart, Java, C#' },
-      { label: 'Live Registries', value: '7 published', detail: 'pkg.go.dev, npm, PyPI, RubyGems, crates.io, Packagist, pub.dev' },
-      { label: 'Tag-Pending', value: 'Java & C#', detail: 'v1.1.0 source builds verified locally' },
-      { label: 'Deployment', value: 'In-Process', detail: 'Zero-sidecar middleware boundary' },
+      { label: 'Backend Core', value: 'Go + Kafka', detail: 'Sync/async ALLOW/BLOCK, v2 contracts, circuit breakers' },
+      { label: 'Language SDKs', value: '9 runtimes', detail: '7 live registries + Java/C# v1.1.0 tag-pending' },
+      { label: 'Tooling & CI', value: 'CLI + E2E CI', detail: 'Multi-framework onboarding & hermetic test matrix' },
+      { label: 'Product Surface', value: 'Brand + UI', detail: 'Full brand identity and control dashboard' },
     ],
     artifacts: [
       { label: 'Download SVG', href: '/data/argos-architecture.svg', kind: 'svg' },

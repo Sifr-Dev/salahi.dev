@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
+  ADDITIONAL_SYSTEMS,
   EPSDELTA_SOSD,
   EPSDELTA_TOTALS,
+  EXPERIENCE,
   IDENTITY,
   PHANTOM_BENCHMARKS,
   PUBLISHED_PACKAGES,
@@ -14,26 +16,46 @@ import {
 
 const mergedPrs = UPSTREAM_PRS.filter((p) => p.status === 'MERGED');
 const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
+
+const contactLinks = [
+  { label: IDENTITY.email, href: `mailto:${IDENTITY.email}` },
+  { label: 'salahi.dev', href: IDENTITY.domain },
+  { label: `github.com/${IDENTITY.handle}`, href: IDENTITY.githubUrl },
+  { label: IDENTITY.linkedinLabel, href: IDENTITY.linkedinUrl },
+  { label: IDENTITY.xHandle, href: IDENTITY.xUrl },
+];
 ---
 
 <BaseLayout
   title="CV"
-  description={`Curriculum Vitae of ${IDENTITY.name}: GPU kernels, low-bit LLM inference engines, empirical ML systems, and upstream open source.`}
+  description={`Full Master Curriculum Vitae of ${IDENTITY.name}: ${IDENTITY.metaDescription}`}
 >
-  <section class="band band-tight">
+  <!-- CV HEADER -->
+  <section class="band band-tight cv-section">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-      <div>
+      <div class="min-w-0">
         <p class="eyebrow m-0 mb-2">Curriculum Vitae</p>
         <h1 class="display-h1">{IDENTITY.name}</h1>
         <p class="mt-3 text-sm text-[var(--ink-2)]">
-          {IDENTITY.affiliation}
+          {IDENTITY.education}
         </p>
-        <p class="mt-1 font-mono text-xs text-[var(--ink-muted)]">
-          {IDENTITY.email} | {IDENTITY.domain} | github.com/{IDENTITY.handle} | {IDENTITY.linkedinLabel} | {IDENTITY.xHandle}
-        </p>
+        <ul class="mt-2 flex list-none flex-wrap items-center gap-x-3 gap-y-1 p-0 font-mono text-xs text-[var(--ink-muted)]">
+          {contactLinks.map((item) => (
+            <li class="whitespace-nowrap">
+              <a
+                href={item.href}
+                target={item.href.startsWith('http') ? '_blank' : undefined}
+                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="no-underline hover:text-[var(--accent)]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div class="no-print flex flex-wrap gap-2.5">
+      <div class="no-print flex shrink-0 flex-wrap gap-2.5">
         <a href="/cv.pdf" download class="btn btn-primary">Download PDF</a>
         <button type="button" id="print-cv-btn" class="btn btn-ghost">Print / Save PDF</button>
       </div>
@@ -44,12 +66,46 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
     </p>
   </section>
 
-  <!-- Selected Systems -->
-  <section class="band band-tight">
-    <p class="eyebrow m-0 mb-4">01 / Engineered Systems</p>
+  <!-- 01 / EXPERIENCE -->
+  <section class="band band-tight cv-section">
+    <p class="eyebrow m-0 mb-4">01 / Experience</p>
     <div class="space-y-6">
+      {EXPERIENCE.map((exp) => (
+        <div class="cv-item border border-[var(--border)] bg-[var(--bg-alt)] p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="subsection-h3">
+              {exp.company} <span class="font-normal text-[var(--ink-2)]">/ {exp.role}</span>
+            </h2>
+            <span class="font-mono text-xs font-medium text-[var(--accent)] tabular">
+              {exp.period}
+            </span>
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[var(--ink-muted)]">
+            <a href={exp.websiteUrl} target="_blank" rel="noopener noreferrer" class="link-accent whitespace-nowrap">
+              {exp.websiteLabel}
+            </a>
+            <a href={exp.orgUrl} target="_blank" rel="noopener noreferrer" class="link-accent whitespace-nowrap">
+              {exp.orgLabel}
+            </a>
+          </div>
+          <ul class="mt-3.5 list-square space-y-2 pl-4 text-sm leading-[1.55] text-[var(--ink-2)]">
+            {exp.highlights.map((h) => (
+              <li>
+                <strong class="font-medium text-[var(--ink)]">{h.heading}:</strong> {h.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 02 / ENGINEERED SYSTEMS -->
+  <section class="band band-alt band-tight cv-section">
+    <p class="eyebrow m-0 mb-4">02 / Engineered Systems</p>
+    <div class="space-y-5">
       {SYSTEMS.map((sys) => (
-        <div class="border-b border-[var(--border)] pb-5 last:border-b-0 last:pb-0">
+        <div class="cv-item border-b border-[var(--border)] pb-4 last:border-b-0 last:pb-0">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h2 class="subsection-h3">
               {sys.name} <span class="font-normal text-[var(--ink-2)]">({sys.subtitle})</span>
@@ -69,14 +125,44 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
         </div>
       ))}
     </div>
+
+    <div class="mt-7 border-t border-[var(--border)] pt-6">
+      <p class="eyebrow m-0 mb-3">Additional Systems &amp; Infrastructure (Linux, Go, Rust &amp; Packaging)</p>
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {ADDITIONAL_SYSTEMS.map((item, idx) => (
+          <div
+            class:list={[
+              'cv-item border border-[var(--border)] bg-[var(--bg)] p-3.5',
+              ADDITIONAL_SYSTEMS.length % 2 === 1 &&
+                idx === ADDITIONAL_SYSTEMS.length - 1 &&
+                'md:col-span-2',
+            ]}
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="text-sm font-medium text-[var(--ink)]">
+                <a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="no-underline hover:text-[var(--accent)]">
+                  {item.name}
+                </a>
+              </span>
+              <span class="font-mono text-[11px] text-[var(--ink-muted)]">
+                {item.language}{item.badge ? ` | ${item.badge}` : ''}
+              </span>
+            </div>
+            <p class="m-0 mt-1 text-xs leading-[1.48] text-[var(--ink-2)]">
+              {item.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
   </section>
 
-  <!-- Research -->
-  <section class="band band-alt band-tight">
-    <p class="eyebrow m-0 mb-4">02 / Solo-Authored Research &amp; Preprints</p>
+  <!-- 03 / SOLO-AUTHORED RESEARCH -->
+  <section class="band band-tight cv-section">
+    <p class="eyebrow m-0 mb-4">03 / Solo-Authored Research &amp; Preprints</p>
     <div class="space-y-6">
       {RESEARCH_PAPERS.map((paper) => (
-        <div class="border-b border-[var(--border)] pb-5 last:border-b-0 last:pb-0">
+        <div class="cv-item border-b border-[var(--border)] pb-5 last:border-b-0 last:pb-0">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h2 class="subsection-h3">{paper.title}</h2>
             <span class="font-mono text-xs text-[var(--ink-muted)]">{paper.date}</span>
@@ -94,13 +180,59 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
     </div>
   </section>
 
-  <!-- Upstream Open Source -->
-  <section class="band band-tight">
-    <p class="eyebrow m-0 mb-4">03 / Upstream Open Source Contributions</p>
+  <!-- 04 / PUBLISHED PACKAGES -->
+  <section class="band band-alt band-tight cv-section">
+    <p class="eyebrow m-0 mb-4">04 / Published Packages ({PUBLISHED_PACKAGES.length} Live Across 7 Public Registries)</p>
+    <div class="data-table-wrap">
+      <table class="data-table cv-table cv-pkg-table">
+        <colgroup>
+          <col class="col-pkg-name" />
+          <col class="col-pkg-reg" />
+          <col class="col-pkg-lang" />
+          <col class="col-pkg-sum" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Package</th>
+            <th scope="col">Registry</th>
+            <th scope="col">Language</th>
+            <th scope="col">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PUBLISHED_PACKAGES.map((pkg) => (
+            <tr>
+              <td class="cv-wrap-cell font-mono text-xs font-medium">
+                <a href={pkg.url} target="_blank" rel="noopener noreferrer" class="link-accent">
+                  {pkg.name}
+                </a>
+                <div class="mt-0.5 text-[11px] font-normal text-[var(--ink-muted)] tabular">
+                  {pkg.version} ({pkg.scope})
+                </div>
+              </td>
+              <td class="font-mono text-xs text-[var(--ink-2)]">{pkg.registry}</td>
+              <td class="font-mono text-xs text-[var(--ink-2)]">{pkg.language}</td>
+              <td class="cv-wrap-cell text-xs text-[var(--ink-2)]">{pkg.summary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 / UPSTREAM OPEN SOURCE -->
+  <section class="band band-tight cv-section">
+    <p class="eyebrow m-0 mb-4">05 / Upstream Open Source Contributions ({UPSTREAM_PRS.length} Verified PRs)</p>
 
     <h2 class="subsection-h3 mb-3">Merged Pull Requests ({mergedPrs.length})</h2>
     <div class="data-table-wrap mb-6">
-      <table class="data-table">
+      <table class="data-table cv-table cv-pr-table">
+        <colgroup>
+          <col class="col-pr-id" />
+          <col class="col-pr-title" />
+          <col class="col-pr-receipt" />
+          <col class="col-pr-date" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Pull Request</th>
@@ -112,10 +244,17 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
         <tbody>
           {mergedPrs.map((pr) => (
             <tr>
-              <td class="whitespace-nowrap font-mono text-xs font-medium">{pr.id}</td>
-              <td class="text-xs">{pr.title}</td>
-              <td class="font-mono text-[11px] text-[var(--ink-2)] tabular">{pr.receipt}</td>
-              <td class="num text-xs text-[var(--ink-muted)]">{pr.date}</td>
+              <td class="cv-wrap-cell font-mono text-xs font-medium">
+                <a href={pr.url} target="_blank" rel="noopener noreferrer" class="link-accent">
+                  {pr.id}
+                </a>
+                <div class="mt-0.5 text-[10.5px] font-normal uppercase text-[var(--ink-muted)]">
+                  {pr.track}
+                </div>
+              </td>
+              <td class="cv-wrap-cell text-xs">{pr.title}</td>
+              <td class="cv-wrap-cell font-mono text-[11px] text-[var(--ink-2)] tabular">{pr.receipt}</td>
+              <td class="num cv-date-cell text-xs text-[var(--ink-muted)]">{pr.date}</td>
             </tr>
           ))}
         </tbody>
@@ -124,7 +263,13 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
 
     <h2 class="subsection-h3 mb-3">Open Pull Requests ({openPrs.length})</h2>
     <div class="data-table-wrap">
-      <table class="data-table">
+      <table class="data-table cv-table cv-pr-table">
+        <colgroup>
+          <col class="col-pr-id" />
+          <col class="col-pr-title" />
+          <col class="col-pr-receipt" />
+          <col class="col-pr-date" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Pull Request</th>
@@ -136,10 +281,17 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
         <tbody>
           {openPrs.map((pr) => (
             <tr>
-              <td class="whitespace-nowrap font-mono text-xs font-medium">{pr.id}</td>
-              <td class="text-xs">{pr.title}</td>
-              <td class="font-mono text-[11px] text-[var(--ink-2)] tabular">{pr.receipt}</td>
-              <td class="num text-xs text-[var(--ink-muted)]">{pr.date}</td>
+              <td class="cv-wrap-cell font-mono text-xs font-medium">
+                <a href={pr.url} target="_blank" rel="noopener noreferrer" class="link-accent">
+                  {pr.id}
+                </a>
+                <div class="mt-0.5 text-[10.5px] font-normal uppercase text-[var(--ink-muted)]">
+                  {pr.track}
+                </div>
+              </td>
+              <td class="cv-wrap-cell text-xs">{pr.title}</td>
+              <td class="cv-wrap-cell font-mono text-[11px] text-[var(--ink-2)] tabular">{pr.receipt}</td>
+              <td class="num cv-date-cell text-xs text-[var(--ink-muted)]">{pr.date}</td>
             </tr>
           ))}
         </tbody>
@@ -147,27 +299,27 @@ const openPrs = UPSTREAM_PRS.filter((p) => p.status === 'OPEN');
     </div>
   </section>
 
-  <!-- Compact Verification Summary -->
-  <section class="band band-alt band-tight">
-    <p class="eyebrow m-0 mb-4">04 / Key Benchmark Receipts &amp; Education</p>
+  <!-- 06 / EDUCATION & TECHNICAL SUMMARY -->
+  <section class="band band-alt band-tight cv-section">
+    <p class="eyebrow m-0 mb-4">06 / Education &amp; Verified Benchmark Summary</p>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div class="border border-[var(--border)] bg-[var(--bg)] p-4">
-        <h2 class="subsection-h3 mb-2">Education &amp; Technical Focus</h2>
-        <p class="m-0 text-sm font-medium text-[var(--ink)]">{IDENTITY.affiliation}</p>
+      <div class="cv-item border border-[var(--border)] bg-[var(--bg)] p-4">
+        <h2 class="subsection-h3 mb-2">Education &amp; Technical Stack</h2>
+        <p class="m-0 text-sm font-medium text-[var(--ink)]">{IDENTITY.education}</p>
         <p class="m-0 mt-2 text-xs text-[var(--ink-2)]">
-          Languages &amp; Systems: CUDA C++ (sm_89), C++20, Zig 0.17.1, Rust, Triton, Python, Go, Java 27, TypeScript.
+          Languages &amp; Systems: CUDA C++ (sm_89), C++20, Zig 0.17.1, Rust (std &amp; no_std), Go, Triton, Python, TypeScript, Java 27, Ruby, PHP, Dart, C#.
         </p>
         <p class="m-0 mt-2 text-xs text-[var(--ink-2)]">
-          Domains: {IDENTITY.focus}.
+          Infrastructure: Kafka, Kubernetes, Prometheus, Vulkan WSI, Wayland, Linux packaging (.deb / 10 distros), Cloudflare Workers, hermetic CI/CD.
         </p>
       </div>
 
-      <div class="border border-[var(--border)] bg-[var(--bg)] p-4">
+      <div class="cv-item border border-[var(--border)] bg-[var(--bg)] p-4">
         <h2 class="subsection-h3 mb-2">Verified Empirical Summary</h2>
         <ul class="m-0 list-square space-y-1 pl-4 font-mono text-[11.5px] text-[var(--ink-2)] tabular">
+          <li>SIFR-ENGINE: 43/43 kernels PASS, 54.75 tok/s @ 1024 tok (7740 MiB), L4 PPL 9.0936 vs 8.6864 baseline (95.31%).</li>
           <li>Phantom vs Qt6 / GTK4: {PHANTOM_BENCHMARKS[0].cpuFrameMs.toFixed(2)} ms vs {PHANTOM_BENCHMARKS[1].cpuFrameMs.toFixed(2)} ms / {PHANTOM_BENCHMARKS[2].cpuFrameMs.toFixed(2)} ms CPU; {PHANTOM_BENCHMARKS[0].peakRssMb.toFixed(1)} MB RSS.</li>
           <li>EpsDelta: {formatInt(EPSDELTA_TOTALS.realSosdQueries)} real SOSD queries (0 failures); PGM {EPSDELTA_SOSD[0].pgmNs} ns (books), RMI {EPSDELTA_SOSD[3].rmiNs} ns (wiki).</li>
-          <li>SIFR-ENGINE: 43/43 kernels PASS, 54.75 tok/s @ 1024 tok (7740 MiB), L4 PPL 9.0936 vs 8.6864 baseline.</li>
           <li>Published Packages: {PUBLISHED_PACKAGES.length} live packages across npm, crates.io, pkg.go.dev, PyPI, RubyGems, Packagist, and pub.dev.</li>
         </ul>
       </div>

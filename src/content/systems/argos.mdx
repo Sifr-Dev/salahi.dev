@@ -1,12 +1,12 @@
 ---
 title: Argos Security
 slugId: argos
-subtitle: Cross-language backend security middleware suite spanning 9 client SDKs (7 live on public registries)
+subtitle: Go/Kafka security middleware & WAF platform, 9 client SDKs, CLI integrations, CI/CD test matrix, and control dashboard
 category: Security Infrastructure
 order: 3
 updated: "2026-12-28"
-summary: Cross-language backend security middleware suite spanning 9 client SDKs (Go, TypeScript/JS, Python, Ruby, Rust, PHP, Dart, Java, C#), with 7 live packages on public registries and an automated cross-framework test harness.
-readingTime: 5 min read
+summary: Go/Kafka microservices security middleware / WAF platform with sync/async ALLOW/BLOCK verdicts, 9 client SDKs (7 live across public registries; Java and C# tag-pending), CLI integrations, hermetic CI/CD pipelines, and control dashboard.
+readingTime: 6 min read
 ---
 
 import { ARGOS_SDKS } from '../../data/receipts';
@@ -14,11 +14,16 @@ import { renderArgosArchitectureSvg } from '../../lib/charts';
 
 ## Overview
 
-Argos Security is a cross-language backend security middleware suite engineered to enforce a uniform request-inspection and telemetry boundary across polyglot backend services. Rather than forcing every service behind a separate proxy sidecar, Argos ships idiomatic, in-process middleware SDKs for nine server ecosystems (`Go`, `TypeScript/JS`, `Python`, `Ruby`, `Rust`, `PHP`, `Dart`, `Java`, and `C#`) backed by a shared cross-framework integration test suite (`Argos-Security/SDKs-tests`).
+As **Co-founder, CPO & Head Engineer** at Argos Security (`Feb 2026 - Present`), I designed and engineered the full stack across backend distributed infrastructure, multi-language SDKs, developer onboarding CLIs, hermetic CI/CD verification, and the customer-facing brand identity and control dashboard.
+
+Instead of forcing polyglot backend services behind an opaque proxy sidecar, Argos combines an event-driven Go/Kafka security backend with lightweight, in-process middleware SDKs across nine language ecosystems (`Go`, `TypeScript/JS`, `Python`, `Ruby`, `Rust`, `PHP`, `Dart`, `Java`, and `C#`).
 
 ## Architecture
 
-Each language SDK binds directly into its host framework middleware pipeline (such as Gin/Echo/Fiber in Go, Express/Fastify/Next.js in TypeScript, FastAPI/Django/Flask in Python, Rack/Rails in Ruby, Actix-web/Axum in Rust, Laravel/WordPress in PHP, Shelf/Dart Frog/Serverpod in Dart, Servlet/Spring WebMVC in Java, and ASP.NET Core in C#) while emitting a strict `{schema_version, event, actor, data}` telemetry contract.
+- **Backend & Distributed Architecture:** Engineered the backend security middleware / WAF platform on **Go microservices running on Kafka**, enforcing sync/async `ALLOW`/`BLOCK` verdicts, strict v2 ingestion contracts, bounded TTL blocklist caches, advisory OpenAPI validation, retry/backoff, and circuit breakers.
+- **SDKs & CLI Integrations:** Built and actively maintain **9 client SDKs** plus CLI integrations for frictionless multi-framework onboarding, emitting a strict `{schema_version, event, actor, data}` telemetry contract.
+- **Testing & CI/CD:** Authored end-to-end software testing, deployment testing, and hermetic CI/CD pipelines across the SDK and service matrix (`Argos-Security/SDKs-tests`).
+- **Product, Brand & Dashboard:** Designed the complete front-facing brand identity and control dashboard.
 
 <div class="my-6" set:html={renderArgosArchitectureSvg(false)} />
 

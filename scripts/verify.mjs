@@ -234,7 +234,14 @@ async function runPlaywrightAudit() {
     const pdfContentType = pdfRes.headers.get('content-type') || '';
     const pdfBuf = Buffer.from(await pdfRes.arrayBuffer());
     if (pdfRes.status === 200 && pdfContentType.includes('application/pdf') && pdfBuf.subarray(0, 5).toString('ascii') === '%PDF-') {
-      recordPass(`/cv.pdf serves valid PDF (${(pdfBuf.length / 1024).toFixed(1)} kB)`);
+      const pdfTextRes = spawnSync('pdftotext', [path.join(ROOT, 'public', 'cv.pdf'), '-'], {
+        encoding: 'utf8',
+      });
+      if (pdfTextRes.status === 0 && /\u2014/.test(pdfTextRes.stdout || '')) {
+        recordFail('/cv.pdf hygiene', 'Found Unicode em-dash (U+2014) inside public/cv.pdf');
+      } else {
+        recordPass(`/cv.pdf serves valid PDF (${(pdfBuf.length / 1024).toFixed(1)} kB, 0 em-dashes)`);
+      }
     } else {
       recordFail('/cv.pdf validation', `status=${pdfRes.status}, type=${pdfContentType}, magic=${pdfBuf.subarray(0, 5).toString('ascii')}`);
     }

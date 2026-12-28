@@ -17,12 +17,12 @@ interface Props {
 
 const {
   title,
-  description = IDENTITY.shortBio,
+  description = IDENTITY.metaDescription,
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
 
 const fullTitle =
-  title === IDENTITY.name ? `${IDENTITY.name} | AI Systems & GPU Infrastructure` : `${title} | ${IDENTITY.name}`;
+  title === IDENTITY.name ? IDENTITY.metaTitle : `${title} | ${IDENTITY.name}`;
 const canonicalUrl = new URL(canonicalPath, IDENTITY.domain).toString();
 ---
 

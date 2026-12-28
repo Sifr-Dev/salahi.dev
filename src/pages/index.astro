@@ -18,7 +18,7 @@ const posts = (await getCollection('writing')).sort((a, b) =>
 const prCounts = getPrCounts();
 ---
 
-<BaseLayout title={IDENTITY.name} description={IDENTITY.shortBio}>
+<BaseLayout title={IDENTITY.name} description={IDENTITY.metaDescription}>
   <!-- 00 / HERO -->
   <section class="band">
     <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
