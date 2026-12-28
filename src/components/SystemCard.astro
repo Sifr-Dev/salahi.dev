@@ -1,11 +1,11 @@
 ---
 import type { SystemEntry } from '../data/receipts';
 import {
-  renderArgosArchitectureSvg,
-  renderAxionDiagramSvg,
-  renderCairnDiagramSvg,
-  renderPhantomChartSvg,
-  renderSifrArchitectureSvg,
+  renderArgosCardSvg,
+  renderAxionCardSvg,
+  renderCairnCardSvg,
+  renderPhantomCardSvg,
+  renderSifrCardSvg,
 } from '../lib/charts';
 
 interface Props {
@@ -16,11 +16,11 @@ interface Props {
 const { system, wide = false } = Astro.props;
 
 const diagramMap: Record<string, string> = {
-  'sifr-engine': renderSifrArchitectureSvg(false),
-  phantom: renderPhantomChartSvg(false, true),
-  argos: renderArgosArchitectureSvg(false),
-  axion: renderAxionDiagramSvg(false),
-  cairn: renderCairnDiagramSvg(false),
+  'sifr-engine': renderSifrCardSvg(),
+  phantom: renderPhantomCardSvg(),
+  argos: renderArgosCardSvg(),
+  axion: renderAxionCardSvg(),
+  cairn: renderCairnCardSvg(),
 };
 
 const diagramSvg = diagramMap[system.slug];

@@ -380,30 +380,30 @@ async function runPlaywrightAudit() {
       recordFail('Copy button check', `email=${emailCopied}, bibtex=${bibCopied}`);
     }
 
-    // Verify Argos FIG 03 SVG labels fit cleanly inside their SDK boxes
-    const argosClip = await page.evaluate(() => {
-      const svg = document.querySelector('svg[aria-labelledby="argos-arch-title argos-arch-desc"]');
-      if (!svg) return ['Argos SVG not found'];
+    // Verify Argos FIG 03 SVG labels fit cleanly inside their SDK boxes (card 460px + full 840px)
+    const argosCardClip = await page.evaluate(() => {
+      const svg = document.querySelector('svg[aria-labelledby="argos-card-title argos-card-desc"]');
+      if (!svg) return ['Argos card SVG not found'];
       const rects = Array.from(svg.querySelectorAll('rect')).map((r) => ({
         x: parseFloat(r.getAttribute('x') || '0'),
         y: parseFloat(r.getAttribute('y') || '0'),
         w: parseFloat(r.getAttribute('width') || '0'),
         h: parseFloat(r.getAttribute('height') || '0'),
-      })).filter((r) => r.w === 164 && r.h === 46);
+      })).filter((r) => r.w === 138 && r.h === 38);
       const issues = [];
       for (const t of svg.querySelectorAll('text')) {
         const b = t.getBBox();
         const container = rects.find((r) => b.x >= r.x && b.x <= r.x + r.w && b.y >= r.y && b.y <= r.y + r.h);
         if (container && b.x + b.width > container.x + container.w - 4) {
-          issues.push(`"${t.textContent}" overflows right edge (${(b.x + b.width).toFixed(1)} > ${(container.x + container.w - 4).toFixed(1)})`);
+          issues.push(`card "${t.textContent}" overflows right edge (${(b.x + b.width).toFixed(1)} > ${(container.x + container.w - 4).toFixed(1)})`);
         }
       }
       return issues;
     });
-    if (argosClip.length === 0) {
-      recordPass('FIG 03 Argos SDK SVG labels fit inside boxes with >=4px right padding');
+    if (argosCardClip.length === 0) {
+      recordPass('FIG 03 Argos card SVG labels fit inside 1:1 boxes with >=4px right padding');
     } else {
-      recordFail('FIG 03 Argos SVG clipping', argosClip.join('; '));
+      recordFail('FIG 03 Argos card SVG clipping', argosCardClip.join('; '));
     }
 
     // Additional verification screenshots for charts/case studies
