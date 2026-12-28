@@ -389,7 +389,7 @@ async function runPlaywrightAudit() {
         y: parseFloat(r.getAttribute('y') || '0'),
         w: parseFloat(r.getAttribute('width') || '0'),
         h: parseFloat(r.getAttribute('height') || '0'),
-      })).filter((r) => r.w === 138 && r.h === 38);
+      })).filter((r) => r.w === 114 && r.h === 44);
       const issues = [];
       for (const t of svg.querySelectorAll('text')) {
         const b = t.getBBox();

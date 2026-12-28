@@ -460,11 +460,11 @@ export function renderCairnDiagramSvg(standalone = false): string {
 </svg>`;
 }
 
-/* Native-scale card diagrams (viewBox ~460px wide so text renders at 1:1 CSS pixels inside 2-column cards) */
+/* Native-scale card diagrams (viewBox 380x248 scales ~1.24x inside 2-column cards -> 14px-18px rendered text) */
 
 export function renderSifrCardSvg(): string {
   const p = INLINE_PALETTE;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228" role="img" aria-labelledby="sifr-card-title sifr-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 248" role="img" aria-labelledby="sifr-card-title sifr-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="sifr-card-title">SIFR-ENGINE VRAM-Streaming Pipeline</title>
   <desc id="sifr-card-desc">Four-stage streaming path: 54.009 GB NVMe .sifr file to 10 GB pinned host RAM to 8 GB VRAM expert cache to sm_89 fused MXFP4 GEMV kernels.</desc>
   <defs>
@@ -475,42 +475,42 @@ export function renderSifrCardSvg(): string {
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.accent}"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="459" height="227" fill="${p.bg}" stroke="${p.border}"/>
-  <rect x="0.5" y="0.5" width="459" height="28" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="12" y="18.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.04em">FIG 01 / SIFR-ENGINE STREAMING</text>
-  <text x="448" y="18.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5">43/43 PASS</text>
+  <rect x="0.5" y="0.5" width="379" height="247" fill="${p.bg}" stroke="${p.border}"/>
+  <rect x="0.5" y="0.5" width="379" height="30" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="12" y="19.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.03em">FIG 01 / SIFR-ENGINE</text>
+  <text x="368" y="19.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">43/43 PASS</text>
 
   <!-- Row 1: 01 Disk -> 02 Pinned RAM -->
-  <rect x="14" y="42" width="198" height="66" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="24" y="59" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">01 / NVME STORAGE</text>
-  <text x="24" y="79" fill="${p.ink}" font-size="13.5" font-weight="500">Single-File .sifr</text>
-  <text x="24" y="97" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">54.009 GB | 4.5386 bpw</text>
+  <rect x="12" y="42" width="166" height="74" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="22" y="60" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">01 / NVME</text>
+  <text x="22" y="82" fill="${p.ink}" font-size="14.5" font-weight="500">Single-File .sifr</text>
+  <text x="22" y="102" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">54.0 GB | 4.54 bpw</text>
 
-  <line x1="212" y1="75" x2="242" y2="75" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#sc-arr)"/>
+  <line x1="178" y1="79" x2="196" y2="79" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#sc-arr)"/>
 
-  <rect x="248" y="42" width="198" height="66" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="258" y="59" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">02 / HOST POOL</text>
-  <text x="258" y="79" fill="${p.ink}" font-size="13.5" font-weight="500">Pinned RAM Staging</text>
-  <text x="258" y="97" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">10 GB bounded | DMA</text>
+  <rect x="202" y="42" width="166" height="74" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="212" y="60" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">02 / HOST RAM</text>
+  <text x="212" y="82" fill="${p.ink}" font-size="14.5" font-weight="500">Pinned Pool</text>
+  <text x="212" y="102" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">10 GB bounded DMA</text>
 
-  <!-- Connector down from 02 -> 03 -->
-  <path d="M 347 108 L 347 118 L 113 118 L 113 124" fill="none" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#sc-arr-a)"/>
+  <!-- Connector 02 -> 03 -->
+  <path d="M 285 116 L 285 126 L 95 126 L 95 132" fill="none" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#sc-arr-a)"/>
 
   <!-- Row 2: 03 8 GB VRAM -> 04 Fused GEMV -->
-  <rect x="14" y="130" width="198" height="66" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
-  <text x="24" y="147" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10">03 / 8 GB VRAM CACHE</text>
-  <text x="24" y="167" fill="${p.ink}" font-size="13.5" font-weight="500">Hot Expert Cache</text>
-  <text x="24" y="185" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">7740 MiB @ 1024 tok</text>
+  <rect x="12" y="138" width="166" height="74" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.5"/>
+  <text x="22" y="156" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10.5">03 / 8 GB VRAM</text>
+  <text x="22" y="178" fill="${p.ink}" font-size="14.5" font-weight="500">Expert Cache</text>
+  <text x="22" y="198" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">7740 MiB @ 1024</text>
 
-  <line x1="212" y1="163" x2="242" y2="163" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#sc-arr-a)"/>
+  <line x1="178" y1="175" x2="196" y2="175" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#sc-arr-a)"/>
 
-  <rect x="248" y="130" width="198" height="66" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="258" y="147" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">04 / SM_89 KERNELS</text>
-  <text x="258" y="167" fill="${p.ink}" font-size="13.5" font-weight="500">Fused MXFP4 GEMV</text>
-  <text x="258" y="185" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">54.75 tok/s | max_abs=0</text>
+  <rect x="202" y="138" width="166" height="74" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="212" y="156" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">04 / SM_89</text>
+  <text x="212" y="178" fill="${p.ink}" font-size="14.5" font-weight="500">MXFP4 GEMV</text>
+  <text x="212" y="198" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">54.75 tok/s | 0 err</text>
 
-  <line x1="0" y1="206" x2="460" y2="206" stroke="${p.border}"/>
-  <text x="12" y="220.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">L4 PPL: 9.0936 VS 8.6864 (95.31%, R=0.99283)</text>
+  <line x1="0" y1="222" x2="380" y2="222" stroke="${p.border}"/>
+  <text x="12" y="239" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">L4 PPL: 9.0936 VS 8.6864 (95.31%)</text>
 </svg>`;
 }
 
@@ -518,67 +518,79 @@ export function renderPhantomCardSvg(): string {
   const p = INLINE_PALETTE;
   const maxCpu = 30;
   const maxRss = 400;
-  const barX = 112;
-  const barWMax = 258;
+  const barX = 96;
+  const barWMax = 196;
 
   const cpuRows = PHANTOM_BENCHMARKS.map((row, i) => {
-    const y = 56 + i * 24;
-    const w = Math.max(6, (row.cpuFrameMs / maxCpu) * barWMax);
+    const y = 58 + i * 26;
+    const w = Math.max(8, (row.cpuFrameMs / maxCpu) * barWMax);
     const shortName = row.isBest ? 'Phantom' : row.toolkit;
     return `
-    <text x="14" y="${y + 12}" fill="${row.isBest ? p.ink : p.ink2}" font-size="12" font-weight="${row.isBest ? '500' : '400'}">${shortName}</text>
-    <rect x="${barX}" y="${y + 1}" width="${barWMax}" height="14" fill="${p.bgCode}"/>
-    <rect x="${barX}" y="${y + 1}" width="${w.toFixed(1)}" height="14" fill="${row.isBest ? p.accent : p.border}"/>
-    <text x="${(barX + barWMax + 8).toFixed(1)}" y="${y + 12}" fill="${row.isBest ? p.ink : p.ink2}" font-family="${FONT_MONO}" font-size="11.5" font-weight="${row.isBest ? '500' : '400'}">${row.cpuFrameMs.toFixed(2)} ms</text>
+    <text x="12" y="${y + 13}" fill="${row.isBest ? p.ink : p.ink2}" font-size="13" font-weight="${row.isBest ? '500' : '400'}">${shortName}</text>
+    <rect x="${barX}" y="${y}" width="${barWMax}" height="17" fill="${p.bgCode}"/>
+    <rect x="${barX}" y="${y}" width="${w.toFixed(1)}" height="17" fill="${row.isBest ? p.accent : p.border}"/>
+    <text x="${(barX + barWMax + 8).toFixed(1)}" y="${y + 13}" fill="${row.isBest ? p.ink : p.ink2}" font-family="${FONT_MONO}" font-size="12" font-weight="${row.isBest ? '500' : '400'}">${row.cpuFrameMs.toFixed(2)} ms</text>
     `;
   }).join('');
 
   const rssRows = PHANTOM_BENCHMARKS.map((row, i) => {
-    const y = 148 + i * 24;
-    const w = Math.max(6, (row.peakRssMb / maxRss) * barWMax);
+    const y = 160 + i * 26;
+    const w = Math.max(8, (row.peakRssMb / maxRss) * barWMax);
     const shortName = row.isBest ? 'Phantom' : row.toolkit;
     return `
-    <text x="14" y="${y + 12}" fill="${row.isBest ? p.ink : p.ink2}" font-size="12" font-weight="${row.isBest ? '500' : '400'}">${shortName}</text>
-    <rect x="${barX}" y="${y + 1}" width="${barWMax}" height="14" fill="${p.bgCode}"/>
-    <rect x="${barX}" y="${y + 1}" width="${w.toFixed(1)}" height="14" fill="${row.isBest ? p.pass : p.border}"/>
-    <text x="${(barX + barWMax + 8).toFixed(1)}" y="${y + 12}" fill="${row.isBest ? p.ink : p.ink2}" font-family="${FONT_MONO}" font-size="11.5" font-weight="${row.isBest ? '500' : '400'}">${row.peakRssMb.toFixed(1)} MB</text>
+    <text x="12" y="${y + 13}" fill="${row.isBest ? p.ink : p.ink2}" font-size="13" font-weight="${row.isBest ? '500' : '400'}">${shortName}</text>
+    <rect x="${barX}" y="${y}" width="${barWMax}" height="17" fill="${p.bgCode}"/>
+    <rect x="${barX}" y="${y}" width="${w.toFixed(1)}" height="17" fill="${row.isBest ? p.pass : p.border}"/>
+    <text x="${(barX + barWMax + 8).toFixed(1)}" y="${y + 13}" fill="${row.isBest ? p.ink : p.ink2}" font-family="${FONT_MONO}" font-size="12" font-weight="${row.isBest ? '500' : '400'}">${row.peakRssMb.toFixed(1)} MB</text>
     `;
   }).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228" role="img" aria-labelledby="phantom-card-title phantom-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 248" role="img" aria-labelledby="phantom-card-title phantom-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="phantom-card-title">Phantom vs Qt6 and GTK4 Benchmarks</title>
   <desc id="phantom-card-desc">Phantom achieves 0.72 ms CPU frame time and 10.1 MB peak RSS versus Qt6 (5.39 ms, 61.1 MB) and GTK4 (29.10 ms, 383.0 MB).</desc>
-  <rect x="0.5" y="0.5" width="459" height="227" fill="${p.bg}" stroke="${p.border}"/>
-  <rect x="0.5" y="0.5" width="459" height="28" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="12" y="18.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.04em">FIG 02 / PHANTOM VS QT6 &amp; GTK4</text>
-  <text x="448" y="18.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5">208/208 TESTS</text>
+  <rect x="0.5" y="0.5" width="379" height="247" fill="${p.bg}" stroke="${p.border}"/>
+  <rect x="0.5" y="0.5" width="379" height="30" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="12" y="19.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.03em">FIG 02 / PHANTOM VS QT6 &amp; GTK4</text>
+  <text x="368" y="19.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">208/208</text>
 
-  <text x="14" y="46" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10" letter-spacing="0.04em">CPU FRAME TIME (MS, VULKAN WSI, LOWER IS BETTER)</text>
+  <text x="12" y="48" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.03em">CPU FRAME TIME (MS, VULKAN WSI)</text>
   ${cpuRows}
 
-  <line x1="14" y1="126" x2="446" y2="126" stroke="${p.border}"/>
-  <text x="14" y="140" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10" letter-spacing="0.04em">PEAK RSS MEMORY (MB, WL_SHM FALLBACK)</text>
+  <line x1="12" y1="138" x2="368" y2="138" stroke="${p.border}"/>
+  <text x="12" y="152" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.03em">PEAK RSS MEMORY (MB, WL_SHM)</text>
   ${rssRows}
 </svg>`;
 }
 
 export function renderArgosCardSvg(): string {
   const p = INLINE_PALETTE;
-  const cells = ARGOS_SDKS.map((sdk, idx) => {
-    const col = idx % 3;
-    const row = Math.floor(idx / 3);
-    const x = 14 + col * 146;
-    const y = 84 + row * 46;
-    const shortLang = sdk.language === 'TypeScript / Node' ? 'TS / Node' : sdk.language;
-    const compactRuntime = sdk.shortRuntime.split(',').slice(0, 2).join(',');
-    return `
-    <rect x="${x}" y="${y}" width="138" height="38" fill="${p.bgCode}" stroke="${p.border}"/>
-    <text x="${x + 10}" y="${y + 16}" fill="${p.ink}" font-size="12" font-weight="500">${shortLang}</text>
-    <text x="${x + 10}" y="${y + 30}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.5">${compactRuntime}</text>
-    `;
-  }).join('');
+  const compactLabels: readonly { lang: string; fw: string }[] = [
+    { lang: 'Go', fw: 'net/http, Gin' },
+    { lang: 'TS / Node', fw: 'Express, Hono' },
+    { lang: 'Python', fw: 'FastAPI, Django' },
+    { lang: 'Ruby', fw: 'Rack, Rails' },
+    { lang: 'Rust', fw: 'Tower, Axum' },
+    { lang: 'PHP', fw: 'PSR-15, Laravel' },
+    { lang: 'Elixir', fw: 'Plug, Phoenix' },
+    { lang: 'Java', fw: 'Servlet, Spring' },
+    { lang: 'C#', fw: 'ASP.NET Core' },
+  ];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228" role="img" aria-labelledby="argos-card-title argos-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
+  const cells = compactLabels
+    .map((item, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const x = 12 + col * 121;
+      const y = 86 + row * 52;
+      return `
+    <rect x="${x}" y="${y}" width="114" height="44" fill="${p.bgCode}" stroke="${p.border}"/>
+    <text x="${x + 9}" y="${y + 19}" fill="${p.ink}" font-size="13.5" font-weight="500">${item.lang}</text>
+    <text x="${x + 9}" y="${y + 35}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.8">${item.fw}</text>
+    `;
+    })
+    .join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 248" role="img" aria-labelledby="argos-card-title argos-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="argos-card-title">Argos Security 9-SDK Middleware Matrix</title>
   <desc id="argos-card-desc">In-process HTTP inspection middleware shared across 9 language SDKs: Go, TypeScript/Node, Python, Ruby, Rust, PHP, Elixir, Java, and C#.</desc>
   <defs>
@@ -586,20 +598,20 @@ export function renderArgosCardSvg(): string {
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.accent}"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="459" height="227" fill="${p.bg}" stroke="${p.border}"/>
-  <rect x="0.5" y="0.5" width="459" height="28" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="12" y="18.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.04em">FIG 03 / ARGOS MIDDLEWARE MATRIX</text>
-  <text x="448" y="18.5" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10.5">9 VERIFIED SDKS</text>
+  <rect x="0.5" y="0.5" width="379" height="247" fill="${p.bg}" stroke="${p.border}"/>
+  <rect x="0.5" y="0.5" width="379" height="30" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="12" y="19.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.03em">FIG 03 / ARGOS MATRIX</text>
+  <text x="368" y="19.5" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="11">9 SDKS</text>
 
   <!-- Top flow bar -->
-  <rect x="14" y="38" width="160" height="32" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="24" y="58" fill="${p.ink}" font-size="12" font-weight="500">HTTP / API Ingress</text>
+  <rect x="12" y="40" width="132" height="34" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="22" y="61" fill="${p.ink}" font-size="13" font-weight="500">HTTP Ingress</text>
 
-  <line x1="174" y1="54" x2="196" y2="54" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#ac-arr)"/>
+  <line x1="144" y1="57" x2="162" y2="57" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#ac-arr)"/>
 
-  <rect x="202" y="38" width="244" height="32" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
-  <text x="212" y="58" fill="${p.ink}" font-size="12" font-weight="500">In-Process Policy Engine</text>
-  <text x="436" y="58" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10">CI PASS</text>
+  <rect x="168" y="40" width="200" height="34" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.5"/>
+  <text x="178" y="61" fill="${p.ink}" font-size="13" font-weight="500">Policy Middleware</text>
+  <text x="358" y="61" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5">PASS</text>
 
   ${cells}
 </svg>`;
@@ -607,7 +619,7 @@ export function renderArgosCardSvg(): string {
 
 export function renderAxionCardSvg(): string {
   const p = INLINE_PALETTE;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228" role="img" aria-labelledby="axion-card-title axion-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 248" role="img" aria-labelledby="axion-card-title axion-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="axion-card-title">Axion Dual-Path CPU and CUDA Parity</title>
   <desc id="axion-card-desc">AXN1 dual-weight checkpoint feeds both scalar C++20 reference kernels and hand-written CUDA kernels verified at 100% exact-copy parity.</desc>
   <defs>
@@ -618,41 +630,41 @@ export function renderAxionCardSvg(): string {
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.accent}"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="459" height="227" fill="${p.bg}" stroke="${p.border}"/>
-  <rect x="0.5" y="0.5" width="459" height="28" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="12" y="18.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.04em">FIG 04 / AXION DUAL-PATH PARITY</text>
-  <text x="448" y="18.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5">100% PARITY</text>
+  <rect x="0.5" y="0.5" width="379" height="247" fill="${p.bg}" stroke="${p.border}"/>
+  <rect x="0.5" y="0.5" width="379" height="30" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="12" y="19.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.03em">FIG 04 / AXION PARITY</text>
+  <text x="368" y="19.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">100% PASS</text>
 
   <!-- Tier 1: AXN1 -->
-  <rect x="14" y="40" width="432" height="42" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="24" y="57" fill="${p.ink}" font-size="13" font-weight="500">AXN1 Single-File Checkpoint</text>
-  <text x="24" y="73" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">Dual FP32 + asymmetric INT8 weights | 342,048 params</text>
+  <rect x="12" y="42" width="356" height="46" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="22" y="62" fill="${p.ink}" font-size="14.5" font-weight="500">AXN1 Single-File Checkpoint</text>
+  <text x="22" y="79" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11">Dual FP32 + INT8 | 342,048 params</text>
 
-  <line x1="115" y1="82" x2="115" y2="96" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#ax-arr)"/>
-  <line x1="345" y1="82" x2="345" y2="96" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#ax-arr-a)"/>
+  <line x1="98" y1="88" x2="98" y2="104" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#ax-arr)"/>
+  <line x1="282" y1="88" x2="282" y2="104" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#ax-arr-a)"/>
 
   <!-- Tier 2: CPU + CUDA -->
-  <rect x="14" y="102" width="206" height="52" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="24" y="122" fill="${p.ink}" font-size="12.5" font-weight="500">Scalar C++20 Path</text>
-  <text x="24" y="140" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">Zero BLAS / OpenMP</text>
+  <rect x="12" y="110" width="170" height="58" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="22" y="133" fill="${p.ink}" font-size="14" font-weight="500">Scalar C++20</text>
+  <text x="22" y="153" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11">Zero BLAS / OpenMP</text>
 
-  <rect x="240" y="102" width="206" height="52" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
-  <text x="250" y="122" fill="${p.ink}" font-size="12.5" font-weight="500">Hand-Written CUDA</text>
-  <text x="250" y="140" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10">1 warp/out, KV kernels</text>
+  <rect x="198" y="110" width="170" height="58" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.5"/>
+  <text x="208" y="133" fill="${p.ink}" font-size="14" font-weight="500">CUDA Kernels</text>
+  <text x="208" y="153" fill="${p.accent}" font-family="${FONT_MONO}" font-size="11">1 warp/out, KV path</text>
 
-  <line x1="115" y1="154" x2="115" y2="168" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#ax-arr)"/>
-  <line x1="345" y1="154" x2="345" y2="168" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#ax-arr-a)"/>
+  <line x1="98" y1="168" x2="98" y2="184" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#ax-arr)"/>
+  <line x1="282" y1="168" x2="282" y2="184" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#ax-arr-a)"/>
 
   <!-- Tier 3: Harness -->
-  <rect x="14" y="174" width="432" height="42" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="24" y="191" fill="${p.ink}" font-size="13" font-weight="500">Per-Layer Error &amp; Logit Parity Harness</text>
-  <text x="24" y="207" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5">1,024 held-out sequences verified across FP32 / FP16 / INT8</text>
+  <rect x="12" y="190" width="356" height="46" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="22" y="210" fill="${p.ink}" font-size="14.5" font-weight="500">Logit Parity &amp; Error Harness</text>
+  <text x="22" y="227" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">1,024 sequences | FP32 / FP16 / INT8</text>
 </svg>`;
 }
 
 export function renderCairnCardSvg(): string {
   const p = INLINE_PALETTE;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 228" role="img" aria-labelledby="cairn-card-title cairn-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 248" role="img" aria-labelledby="cairn-card-title cairn-card-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
   <title id="cairn-card-title">Cairn Provenance Chain</title>
   <desc id="cairn-card-desc">Write-once cairn headers linked to hash-chained attestations signed with hybrid FIPS 204 ML-DSA-65 and RFC 8032 Ed25519 envelopes.</desc>
   <defs>
@@ -663,39 +675,39 @@ export function renderCairnCardSvg(): string {
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.accent}"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="539" height="227" fill="${p.bg}" stroke="${p.border}"/>
-  <rect x="0.5" y="0.5" width="539" height="28" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="12" y="18.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="0.04em">FIG 05 / CAIRN PROVENANCE CHAIN (V0.1.2)</text>
-  <text x="528" y="18.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10.5">ML-DSA-65 + ED25519</text>
+  <rect x="0.5" y="0.5" width="419" height="247" fill="${p.bg}" stroke="${p.border}"/>
+  <rect x="0.5" y="0.5" width="419" height="30" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="12" y="19.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.03em">FIG 05 / CAIRN CHAIN (V0.1.2)</text>
+  <text x="408" y="19.5" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">ML-DSA-65 + ED25519</text>
 
-  <rect x="14" y="42" width="238" height="66" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="24" y="59" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">01 / IMMUTABLE ROOT</text>
-  <text x="24" y="79" fill="${p.ink}" font-size="13.5" font-weight="500">Write-Once Cairn</text>
-  <text x="24" y="97" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">Subject URI + SHA-256</text>
+  <rect x="12" y="42" width="184" height="74" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="22" y="60" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">01 / ROOT</text>
+  <text x="22" y="82" fill="${p.ink}" font-size="14.5" font-weight="500">Write-Once Cairn</text>
+  <text x="22" y="102" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">Subject + SHA-256</text>
 
-  <line x1="252" y1="75" x2="282" y2="75" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#cc-arr)"/>
+  <line x1="196" y1="79" x2="218" y2="79" stroke="${p.ink2}" stroke-width="1.5" marker-end="url(#cc-arr)"/>
 
-  <rect x="288" y="42" width="238" height="66" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="298" y="59" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">02 / APPEND-ONLY</text>
-  <text x="298" y="79" fill="${p.ink}" font-size="13.5" font-weight="500">Hash-Chained Links</text>
-  <text x="298" y="97" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">H(link_n || H(n-1))</text>
+  <rect x="224" y="42" width="184" height="74" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="234" y="60" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">02 / APPEND-ONLY</text>
+  <text x="234" y="82" fill="${p.ink}" font-size="14.5" font-weight="500">Hash-Chained</text>
+  <text x="234" y="102" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">H(link_n || H(n-1))</text>
 
-  <path d="M 407 108 L 407 118 L 133 118 L 133 124" fill="none" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#cc-arr-a)"/>
+  <path d="M 316 116 L 316 126 L 104 126 L 104 132" fill="none" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#cc-arr-a)"/>
 
-  <rect x="14" y="130" width="238" height="66" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
-  <text x="24" y="147" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10">03 / HYBRID PQ</text>
-  <text x="24" y="167" fill="${p.ink}" font-size="13.5" font-weight="500">Dual Envelopes</text>
-  <text x="24" y="185" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">FIPS 204 + RFC 8032</text>
+  <rect x="12" y="138" width="184" height="74" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.5"/>
+  <text x="22" y="156" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10.5">03 / HYBRID PQ</text>
+  <text x="22" y="178" fill="${p.ink}" font-size="14.5" font-weight="500">Dual Envelopes</text>
+  <text x="22" y="198" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="11">FIPS 204 + RFC 8032</text>
 
-  <line x1="252" y1="163" x2="282" y2="163" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#cc-arr-a)"/>
+  <line x1="196" y1="175" x2="218" y2="175" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#cc-arr-a)"/>
 
-  <rect x="288" y="130" width="238" height="66" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="298" y="147" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">04 / VERIFICATION</text>
-  <text x="298" y="167" fill="${p.ink}" font-size="13.5" font-weight="500">Byte-Level Audit</text>
-  <text x="298" y="185" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">Chain + Sig + Checkpoint</text>
+  <rect x="224" y="138" width="184" height="74" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="234" y="156" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">04 / VERIFY</text>
+  <text x="234" y="178" fill="${p.ink}" font-size="14.5" font-weight="500">Byte-Level Audit</text>
+  <text x="234" y="198" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">Chain + Sig Check</text>
 
-  <line x1="0" y1="206" x2="540" y2="206" stroke="${p.border}"/>
-  <text x="12" y="220.5" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">JDK 27 | MAVEN 3.10 | STRICT &amp; LEGACY TRUST MODES</text>
+  <line x1="0" y1="222" x2="420" y2="222" stroke="${p.border}"/>
+  <text x="12" y="239" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">JDK 27 | MAVEN 3.10 | STRICT &amp; LEGACY MODES</text>
 </svg>`;
 }
 
