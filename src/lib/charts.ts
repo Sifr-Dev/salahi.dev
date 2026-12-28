@@ -251,14 +251,14 @@ export function renderArgosArchitectureSvg(standalone = false): string {
 
 export function renderEpsDeltaChartSvg(standalone = false): string {
   const p = standalone ? STANDALONE_PALETTE : INLINE_PALETTE;
-  const width = 840;
-  const height = 340;
+  const width = 760;
+  const height = 368;
   const bgRect = standalone ? `<rect width="${width}" height="${height}" fill="${p.bg}"/>` : '';
 
-  const chartLeft = 64;
-  const chartRight = 816;
-  const chartTop = 76;
-  const chartBottom = 264;
+  const chartLeft = 58;
+  const chartRight = 738;
+  const chartTop = 92;
+  const chartBottom = 278;
   const chartHeight = chartBottom - chartTop;
   const maxVal = 900;
 
@@ -268,14 +268,14 @@ export function renderEpsDeltaChartSvg(standalone = false): string {
       const y = chartBottom - (t / maxVal) * chartHeight;
       return `
       <line x1="${chartLeft}" y1="${y.toFixed(1)}" x2="${chartRight}" y2="${y.toFixed(1)}" stroke="${p.border}" stroke-dasharray="${t === 0 ? '' : '3 3'}"/>
-      <text x="${chartLeft - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10.5">${t}</text>
+      <text x="${chartLeft - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11.5">${t}</text>
       `;
     })
     .join('');
 
   const groupWidth = (chartRight - chartLeft) / EPSDELTA_SOSD.length;
-  const barWidth = 30;
-  const barGap = 8;
+  const barWidth = 31;
+  const barGap = 7;
   const seriesColors = {
     binary: p.muted,
     bplus: p.border,
@@ -300,7 +300,7 @@ export function renderEpsDeltaChartSvg(standalone = false): string {
         const strokeAttr = b.key === 'B+' ? `stroke="${p.muted}" stroke-width="0.75"` : '';
         return `
         <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth}" height="${h.toFixed(1)}" fill="${b.color}" ${strokeAttr}/>
-        <text x="${(x + barWidth / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="${b.labelColor}" font-family="${FONT_MONO}" font-size="9.5">${b.val.toFixed(1)}</text>
+        <text x="${(x + barWidth / 2).toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" fill="${b.labelColor}" font-family="${FONT_MONO}" font-size="10.5">${b.val.toFixed(1)}</text>
         `;
       })
       .join('');
@@ -308,8 +308,8 @@ export function renderEpsDeltaChartSvg(standalone = false): string {
     const centerX = gx + (4 * barWidth + 3 * barGap) / 2;
     return `
       ${barMarkup}
-      <text x="${centerX.toFixed(1)}" y="${chartBottom + 20}" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="12" font-weight="500">${d.label}</text>
-      <text x="${centerX.toFixed(1)}" y="${chartBottom + 36}" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.5">BE: ${(d.breakEvenQueries / 1_000_000).toFixed(2)}M q</text>
+      <text x="${centerX.toFixed(1)}" y="${chartBottom + 23}" text-anchor="middle" fill="${p.ink}" font-family="${FONT_MONO}" font-size="13.5" font-weight="500">${d.label}</text>
+      <text x="${centerX.toFixed(1)}" y="${chartBottom + 42}" text-anchor="middle" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11">BE: ${(d.breakEvenQueries / 1_000_000).toFixed(2)}M q</text>
     `;
   }).join('');
 
@@ -318,30 +318,30 @@ export function renderEpsDeltaChartSvg(standalone = false): string {
   <desc id="epsdelta-chart-desc">Grouped bar chart in nanoseconds comparing Binary Search, B+ Tree, RMI, and PGM across books, fb, osm, and wiki datasets from 28,000,576 real SOSD queries with 0 failures.</desc>
   ${bgRect}
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" fill="${p.bg}" stroke="${p.border}"/>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="32" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="16" y="21" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.05em">FIG R1 / EPSDELTA HELD-OUT MEDIAN QUERY LATENCY (NS, LOWER IS BETTER)</text>
-  <text x="${width - 16}" y="21" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">${EPSDELTA_TOTALS.realSosdQueries.toLocaleString('en-US')} SOSD QUERIES, 0 FAILURES</text>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="34" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="16" y="22" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11.5" letter-spacing="0.04em">FIG R1 / EPSDELTA MEDIAN LATENCY (NS, LOWER IS BETTER)</text>
+  <text x="${width - 16}" y="22" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11.5">${EPSDELTA_TOTALS.realSosdQueries.toLocaleString('en-US')} QUERIES, 0 FAILURES</text>
 
   <!-- Legend -->
-  <rect x="64" y="46" width="10" height="10" fill="${seriesColors.binary}"/>
-  <text x="80" y="55" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Binary Search</text>
+  <rect x="58" y="50" width="12" height="12" fill="${seriesColors.binary}"/>
+  <text x="76" y="60.5" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="12">Binary Search</text>
 
-  <rect x="190" y="46" width="10" height="10" fill="${seriesColors.bplus}" stroke="${p.muted}" stroke-width="0.75"/>
-  <text x="206" y="55" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">B+ Tree</text>
+  <rect x="196" y="50" width="12" height="12" fill="${seriesColors.bplus}" stroke="${p.muted}" stroke-width="0.75"/>
+  <text x="214" y="60.5" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="12">B+ Tree</text>
 
-  <rect x="280" y="46" width="10" height="10" fill="${seriesColors.rmi}"/>
-  <text x="296" y="55" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">RMI</text>
+  <rect x="292" y="50" width="12" height="12" fill="${seriesColors.rmi}"/>
+  <text x="310" y="60.5" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="12">RMI</text>
 
-  <rect x="342" y="46" width="10" height="10" fill="${seriesColors.pgm}"/>
-  <text x="358" y="55" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">PGM Index</text>
+  <rect x="358" y="50" width="12" height="12" fill="${seriesColors.pgm}"/>
+  <text x="376" y="60.5" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="12">PGM Index</text>
 
-  <text x="${chartRight}" y="55" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">Y-AXIS: MEDIAN LATENCY (NS)</text>
+  <text x="${chartRight}" y="60.5" text-anchor="end" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11">MEDIAN LATENCY (NS)</text>
 
   ${gridLines}
   ${groups}
 
-  <line x1="0" y1="312" x2="${width}" y2="312" stroke="${p.border}"/>
-  <text x="20" y="330" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">SOURCE: EPSDELTA (DOI 10.5281/ZENODO.25631824) | BE = BREAK-EVEN QUERY VOLUME TO AMORTIZE BUILD COST</text>
+  <line x1="0" y1="336" x2="${width}" y2="336" stroke="${p.border}"/>
+  <text x="16" y="356" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11">SOURCE: EPSDELTA (DOI 10.5281/ZENODO.25631824) | BE = BREAK-EVEN QUERY VOLUME</text>
 </svg>`;
 }
 

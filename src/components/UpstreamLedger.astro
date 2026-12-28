@@ -5,13 +5,13 @@ const counts = getPrCounts();
 ---
 
 <div data-pr-ledger>
-  <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div role="group" aria-label="Filter pull requests by status" class="inline-flex border border-[var(--border)] bg-[var(--bg)]">
       <button
         type="button"
         data-pr-filter="ALL"
         aria-pressed="true"
-        class="pr-filter-btn is-active cursor-pointer border-r border-[var(--border)] px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.05em] tabular"
+        class="pr-filter-btn is-active cursor-pointer border-r border-[var(--border)] px-4 py-2.5 font-mono text-[13px] uppercase tracking-[0.04em] tabular"
       >
         All ({counts.all})
       </button>
@@ -19,7 +19,7 @@ const counts = getPrCounts();
         type="button"
         data-pr-filter="MERGED"
         aria-pressed="false"
-        class="pr-filter-btn cursor-pointer border-r border-[var(--border)] px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.05em] tabular"
+        class="pr-filter-btn cursor-pointer border-r border-[var(--border)] px-4 py-2.5 font-mono text-[13px] uppercase tracking-[0.04em] tabular"
       >
         Merged ({counts.merged})
       </button>
@@ -27,13 +27,13 @@ const counts = getPrCounts();
         type="button"
         data-pr-filter="OPEN"
         aria-pressed="false"
-        class="pr-filter-btn cursor-pointer px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.05em] tabular"
+        class="pr-filter-btn cursor-pointer px-4 py-2.5 font-mono text-[13px] uppercase tracking-[0.04em] tabular"
       >
         Open ({counts.open})
       </button>
     </div>
 
-    <p class="m-0 font-mono text-[11.5px] text-[var(--ink-muted)] tabular" data-pr-count>
+    <p class="m-0 font-mono text-[13px] text-[var(--ink-muted)] tabular" data-pr-count>
       Showing {counts.all} of {counts.all} verified upstream pull requests
     </p>
   </div>
@@ -45,22 +45,26 @@ const counts = getPrCounts();
           <th scope="col">Pull Request</th>
           <th scope="col">Status</th>
           <th scope="col">Summary &amp; Verification Receipt</th>
-          <th scope="col">Area</th>
           <th scope="col" class="num">Date</th>
         </tr>
       </thead>
       <tbody>
         {UPSTREAM_PRS.map((pr) => (
           <tr data-pr-row data-status={pr.status}>
-            <td class="whitespace-nowrap font-mono text-xs">
-              <a
-                href={pr.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-accent font-medium"
-              >
-                {pr.id}
-              </a>
+            <td class="whitespace-nowrap">
+              <div class="font-mono text-[13px]">
+                <a
+                  href={pr.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-accent font-medium"
+                >
+                  {pr.id}
+                </a>
+              </div>
+              <div class="mt-1 font-mono text-[11.5px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+                {pr.area}
+              </div>
             </td>
             <td class="whitespace-nowrap">
               <span class:list={['status-tag', pr.status === 'MERGED' ? 'status-pass' : 'status-open']}>
@@ -68,15 +72,12 @@ const counts = getPrCounts();
               </span>
             </td>
             <td>
-              <div class="font-medium text-[var(--ink)]">{pr.title}</div>
-              <div class="mt-0.5 font-mono text-[11.5px] text-[var(--ink-muted)] tabular">
+              <div class="text-[15px] font-medium leading-[1.35] text-[var(--ink)]">{pr.title}</div>
+              <div class="mt-1 font-mono text-[13px] text-[var(--ink-muted)] tabular">
                 {pr.receipt}
               </div>
             </td>
-            <td class="whitespace-nowrap font-mono text-[11.5px] text-[var(--ink-2)]">
-              {pr.area}
-            </td>
-            <td class="num text-xs text-[var(--ink-muted)]">{pr.date}</td>
+            <td class="num text-[13px] text-[var(--ink-muted)]">{pr.date}</td>
           </tr>
         ))}
       </tbody>
