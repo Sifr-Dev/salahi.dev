@@ -13,7 +13,7 @@ import SifrBenchmarks from '../../components/SifrBenchmarks.astro';
 
 Modern Mixture-of-Experts (MoE) checkpoints decouple active FLOPs per token from total parameter count, yet static weight storage still dominates deployment cost. A 95B-parameter checkpoint stored in BF16 requires roughly `190 GB` of memory before accounting for KV cache or activation buffers. Even naive 4-bit quantization leaves over `50 GB` of parameters, far exceeding an `8 GB` consumer GPU such as an RTX 4060 (`sm_89`).
 
-SIFR-ENGINE solves this constraint through two coupled decisions: a single-file mixed-precision container (`mistral5_nano_v78_lossless_mxfp4_i8row.sifr`, `54.009 GB`, `4.5386 bpw`) and a deterministic VRAM-streaming execution loop backed by a bounded `10 GB` pinned host staging pool.
+SIFR-ENGINE solves this constraint through two coupled decisions: a single-file mixed-precision container (<code class="code-wrap">mistral5_nano_v78_lossless_mxfp4_i8row.sifr</code>, `54.009 GB`, `4.5386 bpw`) and a deterministic VRAM-streaming execution loop backed by a bounded `10 GB` pinned host staging pool.
 
 ## Mixed MXFP4 and INT8-Row Quantization
 

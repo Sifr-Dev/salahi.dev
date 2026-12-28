@@ -192,18 +192,18 @@ export function renderPhantomChartSvg(standalone = false, compact = false): stri
 export function renderArgosArchitectureSvg(standalone = false): string {
   const p = standalone ? STANDALONE_PALETTE : INLINE_PALETTE;
   const width = 840;
-  const height = 250;
+  const height = 258;
   const bgRect = standalone ? `<rect width="${width}" height="${height}" fill="${p.bg}"/>` : '';
 
   const cells = ARGOS_SDKS.map((sdk, idx) => {
     const col = idx % 3;
     const row = Math.floor(idx / 3);
-    const x = 356 + col * 154;
-    const y = 54 + row * 56;
+    const x = 310 + col * 172;
+    const y = 52 + row * 56;
     return `
-    <rect x="${x}" y="${y}" width="144" height="46" fill="${p.bgCode}" stroke="${p.border}"/>
-    <text x="${x + 10}" y="${y + 20}" fill="${p.ink}" font-size="12" font-weight="500">${sdk.language}</text>
-    <text x="${x + 10}" y="${y + 36}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.5">${sdk.runtime}</text>
+    <rect x="${x}" y="${y}" width="164" height="46" fill="${p.bgCode}" stroke="${p.border}"/>
+    <text x="${x + 10}" y="${y + 20}" fill="${p.ink}" font-size="11.5" font-weight="500">${sdk.language}</text>
+    <text x="${x + 10}" y="${y + 36}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9">${sdk.shortRuntime}</text>
     `;
   }).join('');
 
@@ -222,30 +222,30 @@ export function renderArgosArchitectureSvg(standalone = false): string {
   <text x="824" y="21" text-anchor="end" fill="${p.accent}" font-family="${FONT_MONO}" font-size="11">9 VERIFIED SDKS</text>
 
   <!-- Left: Ingress & Inspection -->
-  <rect x="20" y="54" width="136" height="158" fill="${p.bgCode}" stroke="${p.border}"/>
-  <text x="32" y="76" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">01 / INGRESS</text>
-  <text x="32" y="99" fill="${p.ink}" font-size="14" font-weight="500">HTTP / API</text>
-  <text x="32" y="121" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Headers &amp; IP</text>
-  <text x="32" y="139" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Rate envelopes</text>
-  <text x="32" y="157" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Payload checks</text>
-  <text x="32" y="192" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.5">Zero-sidecar path</text>
+  <rect x="18" y="52" width="122" height="158" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="28" y="74" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9.5">01 / INGRESS</text>
+  <text x="28" y="97" fill="${p.ink}" font-size="13.5" font-weight="500">HTTP / API</text>
+  <text x="28" y="119" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10">Headers &amp; IP</text>
+  <text x="28" y="137" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10">Rate limits</text>
+  <text x="28" y="155" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10">Payload rules</text>
+  <text x="28" y="192" fill="${p.muted}" font-family="${FONT_MONO}" font-size="9">Zero-sidecar</text>
 
-  <line x1="156" y1="133" x2="180" y2="133" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#argos-arrow)"/>
+  <line x1="140" y1="131" x2="160" y2="131" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#argos-arrow)"/>
 
-  <rect x="184" y="54" width="136" height="158" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
-  <text x="196" y="76" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10">02 / POLICY</text>
-  <text x="196" y="99" fill="${p.ink}" font-size="14" font-weight="500">Middleware</text>
-  <text x="196" y="121" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Uniform schema</text>
-  <text x="196" y="139" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Fail-safe rules</text>
-  <text x="196" y="157" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Registry pkgs</text>
-  <text x="196" y="192" fill="${p.pass}" font-family="${FONT_MONO}" font-size="9.5">CI suite verified</text>
+  <rect x="164" y="52" width="122" height="158" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
+  <text x="174" y="74" fill="${p.accent}" font-family="${FONT_MONO}" font-size="9.5">02 / POLICY</text>
+  <text x="174" y="97" fill="${p.ink}" font-size="13.5" font-weight="500">Middleware</text>
+  <text x="174" y="119" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10">Uniform API</text>
+  <text x="174" y="137" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10">Fail-safe</text>
+  <text x="174" y="155" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10">Registry pkgs</text>
+  <text x="174" y="192" fill="${p.pass}" font-family="${FONT_MONO}" font-size="9">CI verified</text>
 
-  <line x1="320" y1="133" x2="352" y2="133" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#argos-arrow)"/>
+  <line x1="286" y1="131" x2="306" y2="131" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#argos-arrow)"/>
 
   ${cells}
 
-  <line x1="0" y1="224" x2="${width}" y2="224" stroke="${p.border}"/>
-  <text x="20" y="241" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">CONSISTENT REQUEST INSPECTION CONTRACT ACROSS 9 BACKEND ECOSYSTEMS (ARGOSSECOPS.COM)</text>
+  <line x1="0" y1="228" x2="${width}" y2="228" stroke="${p.border}"/>
+  <text x="18" y="246" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">CONSISTENT REQUEST INSPECTION CONTRACT ACROSS 9 BACKEND ECOSYSTEMS (ARGOSSECOPS.COM)</text>
 </svg>`;
 }
 
@@ -319,7 +319,7 @@ export function renderEpsDeltaChartSvg(standalone = false): string {
   ${bgRect}
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" fill="${p.bg}" stroke="${p.border}"/>
   <rect x="0.5" y="0.5" width="${width - 1}" height="32" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="16" y="21" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.05em">FIG 04 / EPSDELTA HELD-OUT MEDIAN QUERY LATENCY (NS, LOWER IS BETTER)</text>
+  <text x="16" y="21" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.05em">FIG R1 / EPSDELTA HELD-OUT MEDIAN QUERY LATENCY (NS, LOWER IS BETTER)</text>
   <text x="${width - 16}" y="21" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">${EPSDELTA_TOTALS.realSosdQueries.toLocaleString('en-US')} SOSD QUERIES, 0 FAILURES</text>
 
   <!-- Legend -->
@@ -362,7 +362,7 @@ export function renderAxionDiagramSvg(standalone = false): string {
   </defs>
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" fill="${p.bg}" stroke="${p.border}"/>
   <rect x="0.5" y="0.5" width="${width - 1}" height="32" fill="${p.bgAlt}" stroke="${p.border}"/>
-  <text x="16" y="21" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.05em">FIG 05 / AXION C++20 DUAL-PATH INFERENCE &amp; PARITY HARNESS</text>
+  <text x="16" y="21" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.05em">FIG 04 / AXION C++20 DUAL-PATH INFERENCE &amp; PARITY HARNESS</text>
   <text x="824" y="21" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">100% EXACT-COPY PARITY</text>
 
   <rect x="20" y="56" width="180" height="120" fill="${p.bgCode}" stroke="${p.border}"/>
@@ -395,6 +395,68 @@ export function renderAxionDiagramSvg(standalone = false): string {
 
   <line x1="0" y1="194" x2="${width}" y2="194" stroke="${p.border}"/>
   <text x="20" y="211" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">REPO: GITHUB.COM/SIFR-DEV/AXION | RELATED PROVENANCE SYSTEM: CAIRN (ML-DSA-65 + ED25519)</text>
+</svg>`;
+}
+
+export function renderCairnDiagramSvg(standalone = false): string {
+  const p = standalone ? STANDALONE_PALETTE : INLINE_PALETTE;
+  const width = 840;
+  const height = 228;
+  const bgRect = standalone ? `<rect width="${width}" height="${height}" fill="${p.bg}"/>` : '';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="cairn-arch-title cairn-arch-desc" style="width:100%;height:auto;display:block;font-family:${FONT_SANS}">
+  <title id="cairn-arch-title">Cairn Hash-Chained Artifact Provenance Architecture</title>
+  <desc id="cairn-arch-desc">Write-once cairn headers bind artifact SHA-256 digests to append-only hash-chained attestations signed with hybrid FIPS 204 ML-DSA-65 and RFC 8032 Ed25519 envelopes.</desc>
+  ${bgRect}
+  <defs>
+    <marker id="cairn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.ink2}"/>
+    </marker>
+    <marker id="cairn-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${p.accent}"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" fill="${p.bg}" stroke="${p.border}"/>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="32" fill="${p.bgAlt}" stroke="${p.border}"/>
+  <text x="16" y="21" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" letter-spacing="0.05em">FIG 05 / CAIRN TAMPER-EVIDENT ARTIFACT PROVENANCE CHAIN (V0.1.2)</text>
+  <text x="824" y="21" text-anchor="end" fill="${p.pass}" font-family="${FONT_MONO}" font-size="11">ML-DSA-65 + ED25519</text>
+
+  <rect x="20" y="54" width="176" height="124" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="32" y="75" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">01 / HEADER</text>
+  <text x="32" y="98" fill="${p.ink}" font-size="14" font-weight="500">Write-Once Cairn</text>
+  <text x="32" y="120" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Subject URI</text>
+  <text x="32" y="138" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Artifact SHA-256</text>
+  <text x="32" y="156" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">Immutable root</text>
+
+  <line x1="196" y1="116" x2="224" y2="116" stroke="${p.ink2}" stroke-width="1.25" marker-end="url(#cairn-arrow)"/>
+
+  <rect x="228" y="54" width="184" height="124" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="240" y="75" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">02 / APPEND-ONLY</text>
+  <text x="240" y="98" fill="${p.ink}" font-size="14" font-weight="500">Attestation Chain</text>
+  <text x="240" y="120" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Builder + predicate</text>
+  <text x="240" y="138" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">H(link_n || H(n-1))</text>
+  <text x="240" y="156" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">Pinpoints tampering</text>
+
+  <line x1="412" y1="116" x2="440" y2="116" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#cairn-arrow-accent)"/>
+
+  <rect x="444" y="54" width="184" height="124" fill="${p.bgAlt}" stroke="${p.accent}" stroke-width="1.25"/>
+  <text x="456" y="75" fill="${p.accent}" font-family="${FONT_MONO}" font-size="10">03 / HYBRID PQ</text>
+  <text x="456" y="98" fill="${p.ink}" font-size="14" font-weight="500">Dual Envelopes</text>
+  <text x="456" y="120" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">FIPS 204 ML-DSA-65</text>
+  <text x="456" y="138" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">RFC 8032 Ed25519</text>
+  <text x="456" y="156" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">Domain-sep SHA-512</text>
+
+  <line x1="628" y1="116" x2="656" y2="116" stroke="${p.accent}" stroke-width="1.5" marker-end="url(#cairn-arrow-accent)"/>
+
+  <rect x="660" y="54" width="160" height="124" fill="${p.bgCode}" stroke="${p.border}"/>
+  <text x="672" y="75" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">04 / VERIFY</text>
+  <text x="672" y="98" fill="${p.ink}" font-size="14" font-weight="500">Audit Output</text>
+  <text x="672" y="120" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Chain integrity</text>
+  <text x="672" y="138" fill="${p.ink2}" font-family="${FONT_MONO}" font-size="10.5">Signature check</text>
+  <text x="672" y="156" fill="${p.pass}" font-family="${FONT_MONO}" font-size="10">Checkpoint status</text>
+
+  <line x1="0" y1="200" x2="${width}" y2="200" stroke="${p.border}"/>
+  <text x="20" y="218" fill="${p.muted}" font-family="${FONT_MONO}" font-size="10">JDK 27 | MAVEN 3.10 | STRICT &amp; LEGACY TRUST MODES | GITHUB.COM/SIFR-DEV/CAIRN</text>
 </svg>`;
 }
 

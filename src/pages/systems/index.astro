@@ -18,8 +18,11 @@ import { IDENTITY, SYSTEMS } from '../../data/receipts';
 
   <section class="band band-alt">
     <div class="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
-      {SYSTEMS.map((system) => (
-        <SystemCard system={system} />
+      {SYSTEMS.map((system, idx) => (
+        <SystemCard
+          system={system}
+          wide={SYSTEMS.length % 2 === 1 && idx === SYSTEMS.length - 1}
+        />
       ))}
     </div>
 

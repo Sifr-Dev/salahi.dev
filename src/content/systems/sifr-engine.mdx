@@ -13,7 +13,7 @@ import SifrBenchmarks from '../../components/SifrBenchmarks.astro';
 
 ## Overview
 
-SIFR-ENGINE is a standalone CUDA C++ inference engine designed to execute 95B-parameter Mixture-of-Experts (MoE) checkpoints (`mistral5_nano_v78_lossless_mxfp4_i8row.sifr`, `54.009 GB`, `4.5386 bpw`) inside an 8 GB consumer VRAM envelope. Instead of treating low-VRAM execution as an unverified fallback, every kernel and quantization path is gated against bit-exact parity checks, negative-control tests, and cold-cache perplexity evaluations.
+SIFR-ENGINE is a standalone CUDA C++ inference engine designed to execute 95B-parameter Mixture-of-Experts (MoE) checkpoints (<code class="code-wrap">mistral5_nano_v78_lossless_mxfp4_i8row.sifr</code>, `54.009 GB`, `4.5386 bpw`) inside an 8 GB consumer VRAM envelope. Instead of treating low-VRAM execution as an unverified fallback, every kernel and quantization path is gated against bit-exact parity checks, negative-control tests, and cold-cache perplexity evaluations.
 
 The design targets Ada Lovelace (`sm_89`, RTX 4060) and datacenter L4 (`sm_89`, 24 GB) GPUs with explicit memory bounds rather than relying on implicit OS page-cache residency.
 

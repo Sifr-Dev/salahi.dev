@@ -425,6 +425,11 @@ a {
   border: 1px solid var(--border);
   padding: 0.1em 0.35em;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+.mdx-prose code.code-wrap {
+  white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
 }

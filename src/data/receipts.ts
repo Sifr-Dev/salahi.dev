@@ -175,15 +175,15 @@ export const PHANTOM_BENCHMARKS: readonly PhantomBenchmarkRow[] = [
 ] as const;
 
 export const ARGOS_SDKS = [
-  { language: 'Go', runtime: 'net/http, Gin, Fiber, Echo' },
-  { language: 'TypeScript / Node', runtime: 'Express, Fastify, Hono, Next.js' },
-  { language: 'Python', runtime: 'FastAPI, Starlette, Django, Flask' },
-  { language: 'Ruby', runtime: 'Rack, Rails middleware' },
-  { language: 'Rust', runtime: 'Tower, Axum, Actix-web' },
-  { language: 'PHP', runtime: 'PSR-15, Laravel, Symfony' },
-  { language: 'Elixir', runtime: 'Plug, Phoenix' },
-  { language: 'Java', runtime: 'Servlet, Spring Web' },
-  { language: 'C#', runtime: 'ASP.NET Core middleware' },
+  { language: 'Go', runtime: 'net/http, Gin, Fiber, Echo', shortRuntime: 'net/http, Gin, Echo' },
+  { language: 'TypeScript / Node', runtime: 'Express, Fastify, Hono, Next.js', shortRuntime: 'Express, Fastify, Hono' },
+  { language: 'Python', runtime: 'FastAPI, Starlette, Django, Flask', shortRuntime: 'FastAPI, Django, Flask' },
+  { language: 'Ruby', runtime: 'Rack, Rails middleware', shortRuntime: 'Rack, Rails' },
+  { language: 'Rust', runtime: 'Tower, Axum, Actix-web', shortRuntime: 'Tower, Axum, Actix' },
+  { language: 'PHP', runtime: 'PSR-15, Laravel, Symfony', shortRuntime: 'PSR-15, Laravel' },
+  { language: 'Elixir', runtime: 'Plug, Phoenix', shortRuntime: 'Plug, Phoenix' },
+  { language: 'Java', runtime: 'Servlet, Spring Web', shortRuntime: 'Servlet, Spring Web' },
+  { language: 'C#', runtime: 'ASP.NET Core middleware', shortRuntime: 'ASP.NET Core' },
 ] as const;
 
 export const EPSDELTA_TOTALS = {
@@ -361,6 +361,9 @@ export const SYSTEMS: readonly SystemEntry[] = [
       { label: 'Signatures', value: 'Hybrid PQ', detail: 'FIPS 204 ML-DSA-65 + RFC 8032 Ed25519' },
       { label: 'Integrity Model', value: 'Hash-chained', detail: 'Byte-level recomputation per link' },
       { label: 'Digest', value: 'SHA-256 / SHA-512', detail: 'Domain-separated canonical statements' },
+    ],
+    artifacts: [
+      { label: 'Download SVG', href: '/data/cairn-architecture.svg', kind: 'svg' },
     ],
   },
 ] as const;

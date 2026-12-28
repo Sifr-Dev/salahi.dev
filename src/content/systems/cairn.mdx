@@ -9,6 +9,8 @@ summary: Tamper-evident artifact provenance registry in Java 27 with write-once 
 readingTime: 4 min read
 ---
 
+import { renderCairnDiagramSvg } from '../../lib/charts';
+
 ## Overview
 
 Cairn (`v0.1.2`) is a Java 27 HTTP service that records cryptographic provenance for software build artifacts. A cairn binds a write-once header (subject URI, artifact SHA-256 digest, media type, and description) to an append-only chain of attestations.
@@ -24,6 +26,8 @@ Attestations support hybrid post-quantum signatures combining:
 
 Both signatures are computed over a domain-separated SHA-512 digest of the canonical attestation statement.
 
+<div class="my-6" set:html={renderCairnDiagramSvg(false)} />
+
 ## Verification
 
 Cairn ships with Maven 3.10 build gates, an in-memory H2 PostgreSQL-compatible `local` profile for zero-database walkthroughs, and explicit trust modes (`STRICT` default and `LEGACY` migration window).
@@ -31,4 +35,5 @@ Cairn ships with Maven 3.10 build gates, an in-memory H2 PostgreSQL-compatible `
 ## Artifacts
 
 - Source repository (`v0.1.2`): [github.com/Sifr-Dev/Cairn](https://github.com/Sifr-Dev/Cairn)
+- Provenance chain diagram SVG: [cairn-architecture.svg](/data/cairn-architecture.svg)
 - Related inference tooling: [Axion Inference Engine](/systems/axion)

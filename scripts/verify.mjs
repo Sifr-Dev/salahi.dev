@@ -64,6 +64,7 @@ const REQUIRED_ROUTES = [
   '/data/phantom-benchmarks.csv',
   '/data/phantom-benchmarks.svg',
   '/data/argos-architecture.svg',
+  '/data/cairn-architecture.svg',
   '/data/epsdelta-sosd.csv',
   '/data/epsdelta-sosd.svg',
 ];
@@ -228,6 +229,16 @@ async function runPlaywrightAudit() {
       recordFail('Required route HTTP 200 check', badRoutes.join(', '));
     }
 
+    // Verify /cv.pdf serves a valid PDF binary
+    const pdfRes = await fetch(`${BASE_URL}/cv.pdf`);
+    const pdfContentType = pdfRes.headers.get('content-type') || '';
+    const pdfBuf = Buffer.from(await pdfRes.arrayBuffer());
+    if (pdfRes.status === 200 && pdfContentType.includes('application/pdf') && pdfBuf.subarray(0, 5).toString('ascii') === '%PDF-') {
+      recordPass(`/cv.pdf serves valid PDF (${(pdfBuf.length / 1024).toFixed(1)} kB)`);
+    } else {
+      recordFail('/cv.pdf validation', `status=${pdfRes.status}, type=${pdfContentType}, magic=${pdfBuf.subarray(0, 5).toString('ascii')}`);
+    }
+
     browser = await chromium.launch({
       executablePath: fs.existsSync(CHROMIUM_PATH) ? CHROMIUM_PATH : undefined,
       headless: true,
@@ -369,7 +380,40 @@ async function runPlaywrightAudit() {
       recordFail('Copy button check', `email=${emailCopied}, bibtex=${bibCopied}`);
     }
 
+    // Verify Argos FIG 03 SVG labels fit cleanly inside their SDK boxes
+    const argosClip = await page.evaluate(() => {
+      const svg = document.querySelector('svg[aria-labelledby="argos-arch-title argos-arch-desc"]');
+      if (!svg) return ['Argos SVG not found'];
+      const rects = Array.from(svg.querySelectorAll('rect')).map((r) => ({
+        x: parseFloat(r.getAttribute('x') || '0'),
+        y: parseFloat(r.getAttribute('y') || '0'),
+        w: parseFloat(r.getAttribute('width') || '0'),
+        h: parseFloat(r.getAttribute('height') || '0'),
+      })).filter((r) => r.w === 164 && r.h === 46);
+      const issues = [];
+      for (const t of svg.querySelectorAll('text')) {
+        const b = t.getBBox();
+        const container = rects.find((r) => b.x >= r.x && b.x <= r.x + r.w && b.y >= r.y && b.y <= r.y + r.h);
+        if (container && b.x + b.width > container.x + container.w - 4) {
+          issues.push(`"${t.textContent}" overflows right edge (${(b.x + b.width).toFixed(1)} > ${(container.x + container.w - 4).toFixed(1)})`);
+        }
+      }
+      return issues;
+    });
+    if (argosClip.length === 0) {
+      recordPass('FIG 03 Argos SDK SVG labels fit inside boxes with >=4px right padding');
+    } else {
+      recordFail('FIG 03 Argos SVG clipping', argosClip.join('; '));
+    }
+
     // Additional verification screenshots for charts/case studies
+    await page.goto(`${BASE_URL}/systems`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: path.join(VERIFY_DIR, 'verify-systems.png'),
+      fullPage: true,
+    });
+
     await page.goto(`${BASE_URL}/systems/sifr-engine`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
@@ -384,7 +428,7 @@ async function runPlaywrightAudit() {
       fullPage: true,
     });
 
-    // 5. Mobile 390x844 pass + screenshot
+    // 5. Mobile 390x844 pass + screenshots
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileOverflows = [];
     for (const route of HTML_ROUTES) {
@@ -400,6 +444,13 @@ async function runPlaywrightAudit() {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: path.join(VERIFY_DIR, 'verify-mobile-light.png'),
+      fullPage: true,
+    });
+
+    await page.goto(`${BASE_URL}/systems`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: path.join(VERIFY_DIR, 'verify-mobile-systems.png'),
       fullPage: true,
     });
 
